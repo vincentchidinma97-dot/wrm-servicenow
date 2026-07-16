@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+    <sys_number action="INSERT_OR_UPDATE">
+        <category display_value="" name="x_1627057_wrm_workspace_maintenance">x_1627057_wrm_workspace_maintenance</category>
+        <maximum_digits>7</maximum_digits>
+        <number>1000</number>
+        <prefix>WRM</prefix>
+        <sys_class_name>sys_number</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-24 08:01:13</sys_created_on>
+        <sys_id>6f380a2593414f10dbd7ba7efaba10ff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>WRM</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_number_6f380a2593414f10dbd7ba7efaba10ff</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-24 08:01:13</sys_updated_on>
+    </sys_number>
+</record_update>

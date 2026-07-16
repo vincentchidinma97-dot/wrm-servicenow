@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="DELETE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field/>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>Hide Discuss and Follow Buttons</name>
+        <order/>
+        <script><![CDATA[function onLoad() {
+    var style = document.createElement('style');
+    style.innerHTML = '[data-action="sn_agent_workspace.discuss_now"], [gsft_refer="discuss_now"], .btn-discuss, [data-action="follow"], .btn-follow, [gsft_refer="follow"] { display: none !important; }';
+    document.head.appendChild(style);
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-29 21:34:18</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1a22721b934d8b50dbd7ba7efaba10e3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Hide Discuss and Follow Buttons</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_script_client_1a22721b934d8b50dbd7ba7efaba10e3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-29 21:34:18</sys_updated_on>
+        <table>x_1627057_wrm_reservation_tracker</table>
+        <type>onLoad</type>
+        <ui_type>0</ui_type>
+        <view/>
+    </sys_script_client>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sys_script_client_1a22721b934d8b50dbd7ba7efaba10e3</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description/&gt;&lt;field/&gt;&lt;global&gt;true&lt;/global&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;Hide Discuss and Follow Buttons&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onLoad() {
+    var style = document.createElement('style');
+    style.innerHTML = '[data-action="sn_agent_workspace.discuss_now"], [gsft_refer="discuss_now"], .btn-discuss, [data-action="follow"], .btn-follow, [gsft_refer="follow"] { display: none !important; }';
+    document.head.appendChild(style);
+}]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-05-29 21:34:18&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;1a22721b934d8b50dbd7ba7efaba10e3&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hide Discuss and Follow Buttons&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm"&gt;49773f9893050710dbd7ba7efaba10ab&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Workspace Reservation Management"&gt;49773f9893050710dbd7ba7efaba10ab&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_1a22721b934d8b50dbd7ba7efaba10e3&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-05-29 21:34:18&lt;/sys_updated_on&gt;&lt;table&gt;x_1627057_wrm_reservation_tracker&lt;/table&gt;&lt;type&gt;onLoad&lt;/type&gt;&lt;ui_type&gt;0&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1200869615</payload_hash>
+        <record_name>Hide Discuss and Follow Buttons</record_name>
+        <reverted_from/>
+        <source>cc1d232693094750dbd7ba7efaba105a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-29 21:34:18</sys_created_on>
+        <sys_id>b642f21b934d8b50dbd7ba7efaba10fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19e75a8d2830000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-29 21:34:18</sys_updated_on>
+        <type>Client Script</type>
+        <update_guid>7642f21b314d8b50bd64c44bf40dedfc</update_guid>
+        <update_guid_history>7642f21b314d8b50bd64c44bf40dedfc:1200869615</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-29 21:37:19</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_client">sys_script_client</sys_db_object>
+        <sys_id>89e80986247a40af96214081d063e969</sys_id>
+        <sys_metadata>1a22721b934d8b50dbd7ba7efaba10e3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Hide Discuss and Follow Buttons</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent display_value="Reservation Tracker">bfd6cb4193c94b10dbd7ba7efaba103f</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sys_script_client_1a22721b934d8b50dbd7ba7efaba10e3</sys_update_name>
+        <sys_update_version display_value="sys_script_client_1a22721b934d8b50dbd7ba7efaba10e3">b642f21b934d8b50dbd7ba7efaba10fd</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-29 21:37:19</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

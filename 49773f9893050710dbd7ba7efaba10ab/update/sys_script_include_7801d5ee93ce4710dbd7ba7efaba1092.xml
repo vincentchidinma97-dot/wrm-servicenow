@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1627057_wrm.WorkspaceOptionsImport</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>STRY0023 - parse uploaded Excel of workspace options, load staging, run transform, return counts.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>WorkspaceOptionsImport</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var WorkspaceOptionsImport = Class.create();
+WorkspaceOptionsImport.prototype = {
+
+    STAGING: 'x_1627057_wrm_workspace_import_set',
+    TARGET: 'x_1627057_wrm_workspace_options',
+
+    initialize: function () {},
+
+    // Main entry point. Given a RITM sys_id, finds the uploaded .xlsx, loads it into the
+    // WRM import staging table, runs the Workspace OptionTransform, and returns a summary object.
+    processRITM: function (ritmId) {
+        var summary = {
+            attachment: '', total: 0, inserted: 0, updated: 0,
+            skipped: 0, ignored: 0, error: 0, errors: [], message: ''
+        };
+
+        // 1. locate the spreadsheet attached to the request item (prefer .xlsx)
+        var attId = this._findAttachment(ritmId, summary);
+        if (!attId) return summary;
+
+        // 2. parse the Excel file
+        var parser = new sn_impex.GlideExcelParser();
+        var stream = new GlideSysAttachment().getContentStream(attId);
+        if (!parser.parse(stream)) {
+            summary.message = 'Could not read the Excel file: ' + parser.getErrorMessage();
+            return summary;
+        }
+
+        var stagingCols = this._stagingColumns();
+
+        // 3. create the import set (staging batch)
+        var iset = new GlideRecord('sys_import_set');
+        iset.initialize();
+        iset.setValue('table_name', this.STAGING);
+        iset.setValue('mode', 'sync');
+        iset.setValue('state', 'loading');
+        iset.setValue('short_description', 'WRM Workspace Options upload from ' + summary.attachment);
+        var importSetId = iset.insert();
+
+        // 4. load each spreadsheet row into the staging table
+        var rowCount = 0;
+        while (parser.next()) {
+            var row = parser.getRow();
+            var g = new GlideRecord(this.STAGING);
+            g.initialize();
+            g.setValue('sys_import_set', importSetId);
+            g.setValue('sys_import_state', 'pending');
+            var any = false;
+            for (var h in row) {
+                var col = this._toColumn(h);
+                if (stagingCols[col]) {
+                    var val = ('' + row[h]).trim();
+                    if (val !== '') { g.setValue(col, val); any = true; }
+                }
+            }
+            if (any) { g.insert(); rowCount++; }
+        }
+        parser.close();
+        summary.total = rowCount;
+
+        iset.setValue('state', 'loaded');
+        iset.update();
+
+        if (rowCount === 0) { summary.message = 'The spreadsheet had no usable data rows.'; return summary; }
+
+        // 5. run the transform map (synchronously)
+        var mapId = this._mapId();
+        var transformed = false, terr = '';
+        try {
+            var worker = new GlideImportSetTransformerWorker(importSetId, mapId);
+            worker.setBackground(false);
+            worker.start();
+            transformed = true;
+        } catch (e1) {
+            terr += 'worker: ' + e1 + '; ';
+            try {
+                var setGr = new GlideRecord('sys_import_set');
+                setGr.get(importSetId);
+                var tr = new GlideImportSetTransformer();
+                tr.setImportSetID(importSetId);
+                if (mapId) tr.setMapID(mapId);
+                tr.transformAllMaps(setGr);
+                transformed = true;
+            } catch (e2) {
+                terr += 'transformer: ' + e2;
+            }
+        }
+        if (!transformed) { summary.message = 'Transform failed - ' + terr; return summary; }
+
+        // 6. tally results from the processed staging rows
+        var agg = new GlideAggregate(this.STAGING);
+        agg.addQuery('sys_import_set', importSetId);
+        agg.groupBy('sys_import_state');
+        agg.addAggregate('COUNT');
+        agg.query();
+        while (agg.next()) {
+            var st = ('' + agg.getValue('sys_import_state')).toLowerCase();
+            var c = parseInt(agg.getAggregate('COUNT'), 10) || 0;
+            if (st === 'inserted') summary.inserted = c;
+            else if (st === 'updated') summary.updated = c;
+            else if (st === 'skipped') summary.skipped = c;
+            else if (st === 'ignored') summary.ignored = c;
+            else if (st === 'error') summary.error = c;
+        }
+
+        if (summary.error > 0) {
+            var er = new GlideRecord(this.STAGING);
+            er.addQuery('sys_import_set', importSetId);
+            er.addQuery('sys_import_state', 'error');
+            er.setLimit(5);
+            er.query();
+            while (er.next()) {
+                summary.errors.push(er.getValue('sys_import_row_error') ||
+                    er.getValue('sys_import_state_comment') || 'row error');
+            }
+        }
+
+        summary.message = 'Processed ' + summary.total + ' row(s).';
+        return summary;
+    },
+
+    // Build a human-readable email/comment body from a summary object.
+    formatSummary: function (r) {
+        if (r.total === 0) {
+            return (r.message || 'No rows were processed.') +
+                (r.attachment ? ' (file: ' + r.attachment + ')' : '');
+        }
+        var lines = [];
+        lines.push('File: ' + r.attachment);
+        lines.push('Rows processed: ' + r.total);
+        lines.push('Added: ' + r.inserted);
+        lines.push('Updated: ' + r.updated);
+        lines.push('Skipped/ignored: ' + (r.skipped + r.ignored));
+        lines.push('Errors: ' + r.error);
+        if (r.errors && r.errors.length) lines.push('First error(s): ' + r.errors.join(' | '));
+        return lines.join('\n');
+    },
+
+    _findAttachment: function (ritmId, summary) {
+        var att = new GlideRecord('sys_attachment');
+        att.addQuery('table_name', 'sc_req_item');
+        att.addQuery('table_sys_id', ritmId);
+        att.addQuery('file_name', 'ENDSWITH', '.xlsx');
+        att.orderByDesc('sys_created_on');
+        att.query();
+        if (att.next()) { summary.attachment = att.getValue('file_name'); return att.getUniqueValue(); }
+
+        // fall back to any attachment on the request item
+        var any = new GlideRecord('sys_attachment');
+        any.addQuery('table_name', 'sc_req_item');
+        any.addQuery('table_sys_id', ritmId);
+        any.orderByDesc('sys_created_on');
+        any.query();
+        if (any.next()) { summary.attachment = any.getValue('file_name'); return any.getUniqueValue(); }
+
+        summary.message = 'No file was attached to the request.';
+        return null;
+    },
+
+    _toColumn: function (header) {
+        var h = ('' + header).trim().toLowerCase();
+        if (h.indexOf('u_') === 0) return h;
+        return 'u_' + h.replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    },
+
+    _stagingColumns: function () {
+        var cols = {};
+        var d = new GlideRecord('sys_dictionary');
+        d.addQuery('name', this.STAGING);
+        d.addNotNullQuery('element');
+        d.query();
+        while (d.next()) cols[d.getValue('element')] = 1;
+        return cols;
+    },
+
+    _mapId: function () {
+        var m = new GlideRecord('sys_transform_map');
+        m.addQuery('target_table', this.TARGET);
+        m.query();
+        return m.next() ? m.getUniqueValue() : null;
+    },
+
+    type: 'WorkspaceOptionsImport'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 23:36:38</sys_created_on>
+        <sys_id>7801d5ee93ce4710dbd7ba7efaba1092</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>WorkspaceOptionsImport</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_script_include_7801d5ee93ce4710dbd7ba7efaba1092</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 23:43:26</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action">
+    <sys_ui_policy_action action="INSERT_OR_UPDATE">
+        <cleared>false</cleared>
+        <disabled>ignore</disabled>
+        <field>work_start</field>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>false</mandatory>
+        <sys_class_name>sys_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-25 02:27:11</sys_created_on>
+        <sys_id>88358eb993cd8f10dbd7ba7efaba104e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>work_start</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_ui_policy_action_88358eb993cd8f10dbd7ba7efaba104e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-25 02:27:11</sys_updated_on>
+        <table>x_1627057_wrm_reservation_tracker</table>
+        <ui_policy display_value="Hide Details - Cancelled or No-Show when Closed">5774c67993cd8f10dbd7ba7efaba107a</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <visible>false</visible>
+    </sys_ui_policy_action>
+    <sys_translated_text action="delete_multiple" query="documentkey=88358eb993cd8f10dbd7ba7efaba104e"/>
+</record_update>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Discord webhook URL for workspace reservation alerts. SECRET - the URL is the credential.</description>
+        <ignore_cache>false</ignore_cache>
+        <is_private>true</is_private>
+        <name>x_1627057_wrm.discord.webhook_url</name>
+        <read_roles/>
+        <suffix>discord.webhook_url</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-14 05:11:28</sys_created_on>
+        <sys_id>8a7a80ce93864310dbd7ba7efaba1025</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1627057_wrm.discord.webhook_url</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_properties_8a7a80ce93864310dbd7ba7efaba1025</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-14 05:11:28</sys_updated_on>
+        <type>string</type>
+        <value>https://discord.com/api/webhooks/1526455851353636945/lgTFt2kEH9M7M2-SVbTufqmxoMv-SNnRAMb8F7MGaAQP6BM9SygAA4R6BNxuJJXu2_dU</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=8a7a80ce93864310dbd7ba7efaba1025"/>
+</record_update>

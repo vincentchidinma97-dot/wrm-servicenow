@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_1627057_wrm_workspace_options" version="2" view="sys_ref_list">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>workspace_name</element>
+            <list_id display_value="x_1627057_wrm_workspace_options" element="NULL" name="x_1627057_wrm_workspace_options" parent="NULL" relationship="NULL" sys_domain="global" view="af3ba242183232108bb255f46a373a79">533463a293c54750dbd7ba7efaba1005</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-13 19:00:30</sys_created_on>
+            <sys_id>6cae7df593460310dbd7ba7efaba105f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-13 19:00:30</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>workspace_type</element>
+            <list_id display_value="x_1627057_wrm_workspace_options" element="NULL" name="x_1627057_wrm_workspace_options" parent="NULL" relationship="NULL" sys_domain="global" view="af3ba242183232108bb255f46a373a79">533463a293c54750dbd7ba7efaba1005</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-13 19:00:30</sys_created_on>
+            <sys_id>e8ae7df593460310dbd7ba7efaba1060</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-13 19:00:30</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>location</element>
+            <list_id display_value="x_1627057_wrm_workspace_options" element="NULL" name="x_1627057_wrm_workspace_options" parent="NULL" relationship="NULL" sys_domain="global" view="af3ba242183232108bb255f46a373a79">533463a293c54750dbd7ba7efaba1005</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-13 19:00:30</sys_created_on>
+            <sys_id>60ae7df593460310dbd7ba7efaba1061</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-13 19:00:30</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>max_occupancy</element>
+            <list_id display_value="x_1627057_wrm_workspace_options" element="NULL" name="x_1627057_wrm_workspace_options" parent="NULL" relationship="NULL" sys_domain="global" view="af3ba242183232108bb255f46a373a79">533463a293c54750dbd7ba7efaba1005</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-13 19:00:30</sys_created_on>
+            <sys_id>e4ae7df593460310dbd7ba7efaba1061</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-13 19:00:30</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>workspace_description</element>
+            <list_id display_value="x_1627057_wrm_workspace_options" element="NULL" name="x_1627057_wrm_workspace_options" parent="NULL" relationship="NULL" sys_domain="global" view="af3ba242183232108bb255f46a373a79">533463a293c54750dbd7ba7efaba1005</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-13 19:00:30</sys_created_on>
+            <sys_id>6cae7df593460310dbd7ba7efaba1061</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-13 19:00:30</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_1627057_wrm_workspace_options</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-05-27 17:17:05</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>533463a293c54750dbd7ba7efaba1005</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1627057_wrm_workspace_options</sys_name>
+            <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+            <sys_update_name>sys_ui_list_x_1627057_wrm_workspace_options_sys_ref_list</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-05-27 17:17:05</sys_updated_on>
+            <sys_user/>
+            <view display_value="Reference List" name="sys_ref_list">af3ba242183232108bb255f46a373a79</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>

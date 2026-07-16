@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_email">
+    <sys_script_email action="INSERT_OR_UPDATE">
+        <name>wrm_reservation_details</name>
+        <new_lines_to_html>false</new_lines_to_html>
+        <script><![CDATA[(function runMailScript(current, template, email, email_action, event) {
+    var wrt = new GlideRecord('x_1627057_wrm_reservation_tracker');
+    wrt.addQuery('request_number', current.getUniqueValue());
+    wrt.query();
+    if (!wrt.next()) { template.print('Reservation details are being finalised.'); return; }
+
+    var maxOcc = '';
+    var wsRef = wrt.workspace.getRefRecord();
+    if (wsRef && wsRef.isValidRecord()) maxOcc = wsRef.getValue('max_occupancy');
+
+    template.print('<b>Reservation confirmed.</b><br/><br/>');
+    template.print('Workspace: ' + wrt.workspace.getDisplayValue() + '<br/>');
+    template.print('Location: ' + wrt.location.getDisplayValue() + '<br/>');
+    template.print('Max occupancy: ' + maxOcc + '<br/>');
+    template.print('Start: ' + wrt.work_start.getDisplayValue() + '<br/>');
+    template.print('End: ' + wrt.work_end.getDisplayValue() + '<br/>');
+})(current, template, email, email_action, event);]]></script>
+        <sys_class_name>sys_script_email</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 22:33:31</sys_created_on>
+        <sys_id>9892cdee934e4710dbd7ba7efaba103c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>wrm_reservation_details</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_script_email_9892cdee934e4710dbd7ba7efaba103c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 22:33:31</sys_updated_on>
+    </sys_script_email>
+</record_update>

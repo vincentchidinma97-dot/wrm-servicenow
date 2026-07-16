@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_catalog">
+    <sc_catalog action="DELETE">
+        <active>true</active>
+        <description>Request Workspace Reservation.</description>
+        <desktop_continue_shopping/>
+        <desktop_home_page/>
+        <desktop_image/>
+        <editors/>
+        <enable_wish_list>false</enable_wish_list>
+        <manager/>
+        <sys_class_name>sc_catalog</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-28 18:48:49</sys_created_on>
+        <sys_id>e3f1058393410b50dbd7ba7efaba10ff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Workspace Reservation Request</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sc_catalog_e3f1058393410b50dbd7ba7efaba10ff</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-28 18:48:49</sys_updated_on>
+        <title>Workspace Reservation Request</title>
+    </sc_catalog>
+    <sys_translated_text action="DELETE" query="documentkey=e3f1058393410b50dbd7ba7efaba10ff"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sc_catalog_e3f1058393410b50dbd7ba7efaba10ff</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_catalog"><sc_catalog action="INSERT_OR_UPDATE"><active>true</active><description>Request Workspace Reservation.</description><desktop_continue_shopping/><desktop_home_page/><desktop_image/><editors/><enable_wish_list>false</enable_wish_list><manager/><sys_class_name>sc_catalog</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-05-28 18:48:49</sys_created_on><sys_id>e3f1058393410b50dbd7ba7efaba10ff</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Workspace Reservation Request</sys_name><sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package><sys_policy/><sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope><sys_update_name>sc_catalog_e3f1058393410b50dbd7ba7efaba10ff</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-05-28 18:48:49</sys_updated_on><title>Workspace Reservation Request</title></sc_catalog><sys_translated_text action="delete_multiple" query="documentkey=e3f1058393410b50dbd7ba7efaba10ff"/></record_update>]]></payload>
+        <payload_hash>853493117</payload_hash>
+        <record_name>Workspace Reservation Request</record_name>
+        <reverted_from/>
+        <source>d6d1418393410b50dbd7ba7efaba102e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-28 18:48:49</sys_created_on>
+        <sys_id>b8d2cdc393410b50dbd7ba7efaba1077</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19e6feaf4dd0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-28 18:48:49</sys_updated_on>
+        <type>Catalog</type>
+        <update_guid>78d2cdc335410b50264f0942ff3b5676</update_guid>
+        <update_guid_history>78d2cdc335410b50264f0942ff3b5676:853493117</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Workspace Reservation Request">6ef6490f93410b50dbd7ba7efaba1048</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-28 19:06:57</sys_created_on>
+        <sys_db_object display_value="" name="sc_catalog">sc_catalog</sys_db_object>
+        <sys_id>26862a7fc9e1494688c50a86986516d9</sys_id>
+        <sys_metadata>e3f1058393410b50dbd7ba7efaba10ff</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Workspace Reservation Request</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sc_catalog_e3f1058393410b50dbd7ba7efaba10ff</sys_update_name>
+        <sys_update_version display_value="sc_catalog_e3f1058393410b50dbd7ba7efaba10ff">b8d2cdc393410b50dbd7ba7efaba1077</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-28 19:06:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

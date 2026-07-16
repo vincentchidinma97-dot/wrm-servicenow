@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_definition">
+    <sys_ws_definition action="DELETE">
+        <active>true</active>
+        <base_uri>/api/x_1627057_wrm/mcp_exec</base_uri>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_version>No active default version</default_version>
+        <doc_link/>
+        <enforce_acl/>
+        <is_versioned>false</is_versioned>
+        <name>MCP Exec</name>
+        <namespace>x_1627057_wrm</namespace>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <service_id>mcp_exec</service_id>
+        <short_description>Runs server-side script for the Claude MCP server. DEV ONLY.</short_description>
+        <sys_class_name>sys_ws_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 16:44:30</sys_created_on>
+        <sys_id>988f5df193420310dbd7ba7efaba10e3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>MCP Exec</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_ws_definition_988f5df193420310dbd7ba7efaba10e3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 16:44:30</sys_updated_on>
+    </sys_ws_definition>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sys_ws_definition_988f5df193420310dbd7ba7efaba10e3</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_definition"><sys_ws_definition action="INSERT_OR_UPDATE"><active>true</active><base_uri>/api/x_1627057_wrm/mcp_exec</base_uri><consumes>application/json,application/xml,text/xml</consumes><consumes_customized>false</consumes_customized><default_version>No active default version</default_version><doc_link/><enforce_acl/><is_versioned>false</is_versioned><name>MCP Exec</name><namespace>x_1627057_wrm</namespace><produces>application/json,application/xml,text/xml</produces><produces_customized>false</produces_customized><service_id>mcp_exec</service_id><short_description>Runs server-side script for the Claude MCP server. DEV ONLY.</short_description><sys_class_name>sys_ws_definition</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 16:44:30</sys_created_on><sys_id>988f5df193420310dbd7ba7efaba10e3</sys_id><sys_mod_count>0</sys_mod_count><sys_name>MCP Exec</sys_name><sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package><sys_policy/><sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope><sys_update_name>sys_ws_definition_988f5df193420310dbd7ba7efaba10e3</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 16:44:30</sys_updated_on></sys_ws_definition></record_update>]]></payload>
+        <payload_hash>-984376389</payload_hash>
+        <record_name>MCP Exec</record_name>
+        <reverted_from/>
+        <source>cc1d232693094750dbd7ba7efaba105a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 16:44:30</sys_created_on>
+        <sys_id>148f5df193420310dbd7ba7efaba10ec</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19f5c5dad110000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 16:44:30</sys_updated_on>
+        <type>Scripted REST API</type>
+        <update_guid>108f5df14f4203105affda0c425032eb</update_guid>
+        <update_guid_history>108f5df14f4203105affda0c425032eb:-984376389</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 16:45:40</sys_created_on>
+        <sys_db_object display_value="" name="sys_ws_definition">sys_ws_definition</sys_db_object>
+        <sys_id>01c103564dde41ec80170cfbcaa9f090</sys_id>
+        <sys_metadata>988f5df193420310dbd7ba7efaba10e3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>MCP Exec</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sys_ws_definition_988f5df193420310dbd7ba7efaba10e3</sys_update_name>
+        <sys_update_version display_value="sys_ws_definition_988f5df193420310dbd7ba7efaba10e3">148f5df193420310dbd7ba7efaba10ec</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 16:45:40</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

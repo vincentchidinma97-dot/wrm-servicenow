@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="DELETE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>sc_req_item</collection>
+        <condition>current.cat_item == "e7f3498793410b50dbd7ba7efaba10f0" &amp;&amp; current.state == 4 &amp;&amp; previous.state != 4</condition>
+        <description>STRY0010018 - Discord notification on reservation outcome.</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>WRM - Discord on reservation rejected</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+  try {
+    var who = "a user", ws = "the requested workspace";
+    try { who = current.variables.reserved_for.getDisplayValue() || who; } catch(e1){}
+    try { ws  = current.variables.select_workspace.getDisplayValue() || ws; } catch(e2){}
+    var msg = "Reservation REJECTED  -  " + who + "  |  " + ws + "  |  " + current.getValue("number");
+    new x_1627057_wrm.discordNotification().sendMessage(msg, String.fromCharCode(10060));
+  } catch(e){ gs.error("[WRM] rejected discord BR failed: " + e); }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 21:39:27</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d836f4a6930e4710dbd7ba7efaba109d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>WRM - Discord on reservation rejected</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_script_d836f4a6930e4710dbd7ba7efaba109d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 21:39:27</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="DELETE" query="documentkey=d836f4a6930e4710dbd7ba7efaba109d"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sys_script_d836f4a6930e4710dbd7ba7efaba109d</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;false&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;sc_req_item&lt;/collection&gt;&lt;condition&gt;current.cat_item == "e7f3498793410b50dbd7ba7efaba10f0" &amp;amp;&amp;amp; current.state == 4 &amp;amp;&amp;amp; previous.state != 4&lt;/condition&gt;&lt;description&gt;STRY0010018 - Discord notification on reservation outcome.&lt;/description&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition/&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;WRM - Discord on reservation rejected&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[(function executeRule(current, previous) {
+  try {
+    var who = "a user", ws = "the requested workspace";
+    try { who = current.variables.reserved_for.getDisplayValue() || who; } catch(e1){}
+    try { ws  = current.variables.select_workspace.getDisplayValue() || ws; } catch(e2){}
+    var msg = "Reservation REJECTED  -  " + who + "  |  " + ws + "  |  " + current.getValue("number");
+    new x_1627057_wrm.discordNotification().sendMessage(msg, String.fromCharCode(10060));
+  } catch(e){ gs.error("[WRM] rejected discord BR failed: " + e); }
+})(current, previous);]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-07-15 21:39:27&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;d836f4a6930e4710dbd7ba7efaba109d&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;WRM - Discord on reservation rejected&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm"&gt;49773f9893050710dbd7ba7efaba10ab&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Workspace Reservation Management"&gt;49773f9893050710dbd7ba7efaba10ab&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_d836f4a6930e4710dbd7ba7efaba109d&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-07-15 21:39:27&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;after&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=d836f4a6930e4710dbd7ba7efaba109d"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1291151624</payload_hash>
+        <record_name>WRM - Discord on reservation rejected</record_name>
+        <reverted_from/>
+        <source>3e19840e93864310dbd7ba7efaba10b8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 21:39:27</sys_created_on>
+        <sys_id>d436f4a6930e4710dbd7ba7efaba10a3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19f67b86d7d0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 21:39:27</sys_updated_on>
+        <type>Business Rule</type>
+        <update_guid>1436f4a6aa0e47103e440b93ec32dea2</update_guid>
+        <update_guid_history>1436f4a6aa0e47103e440b93ec32dea2:1291151624</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 21:46:35</sys_created_on>
+        <sys_db_object display_value="" name="sys_script">sys_script</sys_db_object>
+        <sys_id>5370958fd9a34bf49d5796d10c327610</sys_id>
+        <sys_metadata>d836f4a6930e4710dbd7ba7efaba109d</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>WRM - Discord on reservation rejected</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent display_value="Sc Req Item">877fe60a187632108bb255f46a373ac7</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sys_script_d836f4a6930e4710dbd7ba7efaba109d</sys_update_name>
+        <sys_update_version display_value="sys_script_d836f4a6930e4710dbd7ba7efaba109d">d436f4a6930e4710dbd7ba7efaba10a3</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 21:46:35</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="DELETE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field/>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>Workspace Options</name>
+        <order/>
+        <script><![CDATA[function onLoad() {
+    // Hide "New" button on Reservation Trackers related list
+    var relatedListName = 'Workspace Reservation Management_reservation_tracker'; // update with your table name
+    g_list.get(relatedListName).hideButton('new');
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-25 01:34:20</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>31a8b1b1938d8f10dbd7ba7efaba10be</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Workspace Options</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_script_client_31a8b1b1938d8f10dbd7ba7efaba10be</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-25 01:34:20</sys_updated_on>
+        <table>x_1627057_wrm_workspace_options</table>
+        <type>onLoad</type>
+        <ui_type>0</ui_type>
+        <view/>
+    </sys_script_client>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sys_script_client_31a8b1b1938d8f10dbd7ba7efaba10be</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description/&gt;&lt;field/&gt;&lt;global&gt;true&lt;/global&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;Workspace Options&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onLoad() {
+    // Hide "New" button on Reservation Trackers related list
+    var relatedListName = 'Workspace Reservation Management_reservation_tracker'; // update with your table name
+    g_list.get(relatedListName).hideButton('new');
+}]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-05-25 01:34:20&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;31a8b1b1938d8f10dbd7ba7efaba10be&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Workspace Options&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm"&gt;49773f9893050710dbd7ba7efaba10ab&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Workspace Reservation Management"&gt;49773f9893050710dbd7ba7efaba10ab&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_31a8b1b1938d8f10dbd7ba7efaba10be&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-05-25 01:34:20&lt;/sys_updated_on&gt;&lt;table&gt;x_1627057_wrm_workspace_options&lt;/table&gt;&lt;type&gt;onLoad&lt;/type&gt;&lt;ui_type&gt;0&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>207758141</payload_hash>
+        <record_name>Workspace Options</record_name>
+        <reverted_from/>
+        <source>75063cb193858f10dbd7ba7efaba105b</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-25 01:34:20</sys_created_on>
+        <sys_id>8a4971f1938d8f10dbd7ba7efaba1083</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19e5cc4c76b0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-25 01:34:20</sys_updated_on>
+        <type>Client Script</type>
+        <update_guid>4a4971f1108d8f10c36dd22ed3c0bd82</update_guid>
+        <update_guid_history>4a4971f1108d8f10c36dd22ed3c0bd82:207758141</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-25 01:37:06</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_client">sys_script_client</sys_db_object>
+        <sys_id>5202e7afdf87460c9561c78405caa0c4</sys_id>
+        <sys_metadata>31a8b1b1938d8f10dbd7ba7efaba10be</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Workspace Options</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent display_value="Workspace Options">faee3f5893450710dbd7ba7efaba1089</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sys_script_client_31a8b1b1938d8f10dbd7ba7efaba10be</sys_update_name>
+        <sys_update_version display_value="sys_script_client_31a8b1b1938d8f10dbd7ba7efaba10be">8a4971f1938d8f10dbd7ba7efaba1083</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-25 01:37:06</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

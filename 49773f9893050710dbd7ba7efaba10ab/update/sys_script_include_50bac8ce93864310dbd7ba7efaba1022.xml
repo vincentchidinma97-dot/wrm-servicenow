@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1627057_wrm.discordNotification</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Posts a message to the Discord workspace-alerts channel. Reads the webhook URL from the x_1627057_wrm.discord.webhook_url system property.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>discordNotification</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var discordNotification = Class.create();
+discordNotification.prototype = {
+
+    initialize: function () {
+        this.webhookUrl = gs.getProperty('x_1627057_wrm.discord.webhook_url');
+    },
+
+    sendMessage: function (message, emoji) {
+        if (!this.webhookUrl) {
+            gs.error('[WRM Discord] system property x_1627057_wrm.discord.webhook_url is empty. Nothing sent.');
+            return false;
+        }
+        var body = { content: (emoji ? emoji + '  ' : '') + message };
+
+        // Try up to twice - Discord webhooks occasionally return HTTP 0 (connection blip).
+        for (var attempt = 1; attempt <= 2; attempt++) {
+            try {
+                var r = new sn_ws.RESTMessageV2();
+                r.setEndpoint(this.webhookUrl);
+                r.setHttpMethod('POST');
+                r.setRequestHeader('Content-Type', 'application/json');
+                r.setRequestBody(new global.JSON().encode(body));
+                var resp = r.execute();
+                var code = resp.getStatusCode();
+
+                if (code == 204 || code == 200) {
+                    gs.info('[WRM Discord] sent: ' + message);
+                    return true;
+                }
+                gs.warn('[WRM Discord] attempt ' + attempt + ' got HTTP ' + code + ' body: ' + resp.getBody());
+            } catch (e) {
+                gs.warn('[WRM Discord] attempt ' + attempt + ' threw: ' + e);
+            }
+            if (attempt < 2) gs.sleep(1500);  // brief pause before the retry
+        }
+
+        gs.error('[WRM Discord] gave up after 2 attempts. Message NOT sent: ' + message);
+        return false;
+    },
+
+    type: 'discordNotification'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-14 05:12:26</sys_created_on>
+        <sys_id>50bac8ce93864310dbd7ba7efaba1022</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>discordNotification</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_script_include_50bac8ce93864310dbd7ba7efaba1022</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 22:01:57</sys_updated_on>
+    </sys_script_include>
+</record_update>

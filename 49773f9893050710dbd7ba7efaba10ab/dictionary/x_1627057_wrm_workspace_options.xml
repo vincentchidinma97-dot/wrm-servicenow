@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="faee3f5893450710dbd7ba7efaba1089" label="Workspace Options" max_length="40" name="x_1627057_wrm_workspace_options" type="collection">
+        <element label="Location" max_length="32" name="location" reference="cmn_location" type="reference"/>
+        <element label="Image" max_length="255" name="image" type="file_attachment"/>
+        <element display="true" label="Workspace Description" max_length="1000" name="workspace_description" type="string"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Decommissioned" sequence="400" value="decommissioned"/>
+                <element inactive_on_update="false" label="Unavailable" sequence="200" value="unavailable"/>
+                <element inactive_on_update="false" label="Available" sequence="100" value="available"/>
+                <element inactive_on_update="false" label="Under maintenance" sequence="300" value="under_maintenance"/>
+            </choice>
+        </element>
+        <element label="Workspace name" max_length="100" name="workspace_name" type="string"/>
+        <element label="Max occupancy" max_length="40" name="max_occupancy" type="integer"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element choice="1" label="Workspace type" max_length="40" name="workspace_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Hot desk" value="hot_desk"/>
+                <element inactive_on_update="false" label="Meeting room" value="meeting_room"/>
+                <element inactive_on_update="false" label="Focus room" value="focus_room"/>
+                <element inactive_on_update="false" label="Collaboration space" value="collaboration_space"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="location"/>
+        </index>
+    </element>
+</database>

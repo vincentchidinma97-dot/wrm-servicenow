@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="DELETE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Impersonate the user:  with user Id: null</description>
+        <display_name>Impersonate</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Impersonate">071ee5b253331200040729cac2dc348d</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:05:14</sys_created_on>
+        <sys_id>8bf13df993c20310dbd7ba7efaba1090</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Impersonate</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_atf_step_8bf13df993c20310dbd7ba7efaba1090</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:05:14</sys_updated_on>
+        <table/>
+        <test display_value="WRM - Delete and Update are removed (D3,D4)">87f13df993c20310dbd7ba7efaba108b</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="DELETE" query="document_key=8bf13df993c20310dbd7ba7efaba1090"/>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>8bf13df993c20310dbd7ba7efaba1090</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:05:14</sys_created_on>
+        <sys_id>83f13df993c20310dbd7ba7efaba1092</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:05:14</sys_updated_on>
+        <value/>
+        <variable display_value="User">586e2c4253e0220002c6435723dc3415</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="DELETE" query="table=var__m_atf_input_variable_071ee5b253331200040729cac2dc348d^id=8bf13df993c20310dbd7ba7efaba1090"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sys_atf_step_8bf13df993c20310dbd7ba7efaba1090</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Impersonate the user:  with user Id: null</description><display_name>Impersonate</display_name><inputs/><mugshots_cache_json/><notes/><order>1</order><step_config display_value="Impersonate">071ee5b253331200040729cac2dc348d</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:05:14</sys_created_on><sys_id>8bf13df993c20310dbd7ba7efaba1090</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Impersonate</sys_name><sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package><sys_policy/><sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope><sys_update_name>sys_atf_step_8bf13df993c20310dbd7ba7efaba1090</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:05:14</sys_updated_on><table/><test display_value="WRM - Delete and Update are removed (D3,D4)">87f13df993c20310dbd7ba7efaba108b</test><timeout/><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=8bf13df993c20310dbd7ba7efaba1090"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>8bf13df993c20310dbd7ba7efaba1090</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:05:14</sys_created_on><sys_id>83f13df993c20310dbd7ba7efaba1092</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:05:14</sys_updated_on><value/><variable display_value="User">586e2c4253e0220002c6435723dc3415</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_071ee5b253331200040729cac2dc348d^id=8bf13df993c20310dbd7ba7efaba1090"/></record_update>]]></payload>
+        <payload_hash>314695053</payload_hash>
+        <record_name>Impersonate</record_name>
+        <reverted_from/>
+        <source>cc1d232693094750dbd7ba7efaba105a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:05:14</sys_created_on>
+        <sys_id>47f13df993c20310dbd7ba7efaba1096</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19f5ca796af0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:05:14</sys_updated_on>
+        <type>Test Step</type>
+        <update_guid>07f13df9c2c203103ecc8a940e28ca95</update_guid>
+        <update_guid_history>07f13df9c2c203103ecc8a940e28ca95:314695053</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:09:11</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_step">sys_atf_step</sys_db_object>
+        <sys_id>1683c067516941d38f4a8f2a6b227fc1</sys_id>
+        <sys_metadata>8bf13df993c20310dbd7ba7efaba1090</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Impersonate</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sys_atf_step_8bf13df993c20310dbd7ba7efaba1090</sys_update_name>
+        <sys_update_version display_value="sys_atf_step_8bf13df993c20310dbd7ba7efaba1090">47f13df993c20310dbd7ba7efaba1096</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:09:11</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

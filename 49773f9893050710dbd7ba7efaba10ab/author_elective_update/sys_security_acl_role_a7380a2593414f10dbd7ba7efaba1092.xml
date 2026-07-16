@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-24 08:01:13</sys_created_on>
+        <sys_id>a7380a2593414f10dbd7ba7efaba1092</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>x_1627057_wrm_workspace_maintenance.x_1627057_wrm.wrm_admin</sys_name>
+        <sys_package display_value="Workspace Reservation Management." source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management.">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_security_acl display_value="x_1627057_wrm_workspace_maintenance">eb380a2593414f10dbd7ba7efaba104e</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_a7380a2593414f10dbd7ba7efaba1092</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-24 08:42:59</sys_updated_on>
+        <sys_user_role display_value="x_1627057_wrm.wrm_admin" name="x_1627057_wrm.wrm_admin">89777f9893050710dbd7ba7efaba100b</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sys_security_acl_role_a7380a2593414f10dbd7ba7efaba1092</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-05-24 08:01:13</sys_created_on><sys_id>a7380a2593414f10dbd7ba7efaba1092</sys_id><sys_mod_count>1</sys_mod_count><sys_name>x_1627057_wrm_workspace_maintenance.x_1627057_wrm.wrm_admin</sys_name><sys_package display_value="Workspace Reservation Management." source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package><sys_policy/><sys_scope display_value="Workspace Reservation Management.">49773f9893050710dbd7ba7efaba10ab</sys_scope><sys_security_acl display_value="x_1627057_wrm_workspace_maintenance">eb380a2593414f10dbd7ba7efaba104e</sys_security_acl><sys_update_name>sys_security_acl_role_a7380a2593414f10dbd7ba7efaba1092</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-05-24 08:42:59</sys_updated_on><sys_user_role display_value="x_1627057_wrm.wrm_admin" name="x_1627057_wrm.wrm_admin">89777f9893050710dbd7ba7efaba100b</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>691948588</payload_hash>
+        <record_name>x_1627057_wrm_workspace_maintenance.x_1627057_wrm.wrm_admin</record_name>
+        <reverted_from/>
+        <source>ef94b52d938d0f10dbd7ba7efaba106e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-24 08:42:59</sys_created_on>
+        <sys_id>6bc11e2993814f10dbd7ba7efaba1045</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19e5926ddf90000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-24 08:42:59</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>2bc11e299a814f1070f311cc30e7c944</update_guid>
+        <update_guid_history>2bc11e299a814f1070f311cc30e7c944:691948588,e7380a25cc414f101804b7e433e35a96:-53470122</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="x_1627057_wrm_workspace_maintenance.x_1627057_wrm.wrm_admin">0c3d3c66934e4710dbd7ba7efaba100c</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 22:10:01</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>1d0f3da9854f47a08650d10fbfb08900</sys_id>
+        <sys_metadata>a7380a2593414f10dbd7ba7efaba1092</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1627057_wrm_workspace_maintenance.x_1627057_wrm.wrm_admin</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent display_value="x_1627057_wrm_workspace_maintenance">eb380a2593414f10dbd7ba7efaba104e</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_a7380a2593414f10dbd7ba7efaba1092</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_a7380a2593414f10dbd7ba7efaba1092">6bc11e2993814f10dbd7ba7efaba1045</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 22:10:01</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

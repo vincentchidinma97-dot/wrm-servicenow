@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="dd17c2a193414f10dbd7ba7efaba101d" label="Workspace Maintenance" max_length="40" name="x_1627057_wrm_workspace_maintenance" type="collection">
+        <element label="Issue description" mandatory="true" max_length="40" name="issue_description" type="string"/>
+        <element display="true" label="Assigned to" max_length="32" name="assigned_to" reference="sys_user" type="reference"/>
+        <element label="Workspace" mandatory="true" max_length="32" name="workspace" reference="x_1627057_wrm_workspace_options" type="reference"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Work Perfomed" max_length="40" name="work_perfomed" type="string"/>
+        <element label="Work performed" max_length="1000" name="work_performed" type="string"/>
+        <element choice="3" label="Workspace status" mandatory="true" max_length="40" name="workspace_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Decommissioned" sequence="1" value="decommissioned"/>
+                <element inactive_on_update="false" label="In maintenance" sequence="2" value="in_maintenance"/>
+                <element inactive_on_update="false" label="Available" sequence="0" value="available"/>
+            </choice>
+        </element>
+        <element label="Date reported" mandatory="true" max_length="255" name="actual_date" type="glide_date"/>
+        <element label="Assignment group" max_length="32" name="assignment_group" reference="sys_user_group" type="reference"/>
+        <element label="Reservation" mandatory="true" max_length="32" name="reservation" reference="x_1627057_wrm_reservation_tracker" type="reference"/>
+        <element choice="1" label="Ticket status" mandatory="true" max_length="40" name="ticket_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Open" value="open"/>
+                <element inactive_on_update="false" label="Closed" value="closed"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="assigned_to"/>
+        </index>
+        <index name="index2">
+            <element name="assignment_group"/>
+        </index>
+        <index name="index3">
+            <element name="reservation"/>
+        </index>
+        <index name="index4">
+            <element name="workspace"/>
+        </index>
+    </element>
+</database>

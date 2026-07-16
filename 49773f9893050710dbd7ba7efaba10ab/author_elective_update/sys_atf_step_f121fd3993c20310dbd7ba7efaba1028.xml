@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="DELETE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Validate there are not any records in 'x_1627057_wrm_workspace_maintenance' matching query:
+</description>
+        <display_name>Record Query</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>3</order>
+        <step_config display_value="Record Query">2d82e3c7531400109e02ddeeff7b12a7</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:36</sys_created_on>
+        <sys_id>f121fd3993c20310dbd7ba7efaba1028</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Record Query</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sys_atf_step_f121fd3993c20310dbd7ba7efaba1028</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:05:17</sys_updated_on>
+        <table>x_1627057_wrm_workspace_maintenance</table>
+        <test display_value="WRM - Needs Maintenance blocked when issue is empty">3921fd3993c20310dbd7ba7efaba1003</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="DELETE" query="document_key=f121fd3993c20310dbd7ba7efaba1028"/>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:36</sys_created_on>
+        <sys_id>3521fd3993c20310dbd7ba7efaba102a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:36</sys_updated_on>
+        <value>records_match_query</value>
+        <variable display_value="Assert type">b86c0427531000109e02ddeeff7b1227</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order/>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:37</sys_created_on>
+        <sys_id>3921fd3993c20310dbd7ba7efaba1030</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:37</sys_updated_on>
+        <value>reservation={{step['fd21fd3993c20310dbd7ba7efaba100e'].record_id}}^EQ</value>
+        <variable display_value="Conditions">915990ab531000109e02ddeeff7b12f8</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order/>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:37</sys_created_on>
+        <sys_id>7121fd3993c20310dbd7ba7efaba1030</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:37</sys_updated_on>
+        <value>1</value>
+        <variable display_value="Enforce security">02fb0027531000109e02ddeeff7b120b</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:36</sys_created_on>
+        <sys_id>7921fd3993c20310dbd7ba7efaba102a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:36</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Enforce security">02fb0027531000109e02ddeeff7b120b</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order/>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:37</sys_created_on>
+        <sys_id>b921fd3993c20310dbd7ba7efaba102f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:37</sys_updated_on>
+        <value>no_records_match_query</value>
+        <variable display_value="Assert type">b86c0427531000109e02ddeeff7b1227</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order>300</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:36</sys_created_on>
+        <sys_id>bd21fd3993c20310dbd7ba7efaba102a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:36</sys_updated_on>
+        <value/>
+        <variable display_value="Table">78b8d86b531000109e02ddeeff7b12f3</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order>400</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:36</sys_created_on>
+        <sys_id>f121fd3993c20310dbd7ba7efaba102b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:36</sys_updated_on>
+        <value/>
+        <variable display_value="Conditions">915990ab531000109e02ddeeff7b12f8</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>f121fd3993c20310dbd7ba7efaba1028</document_key>
+        <order/>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:01:37</sys_created_on>
+        <sys_id>f121fd3993c20310dbd7ba7efaba102f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:01:37</sys_updated_on>
+        <value>x_1627057_wrm_workspace_maintenance</value>
+        <variable display_value="Table">78b8d86b531000109e02ddeeff7b12f3</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="DELETE" query="table=var__m_atf_input_variable_2d82e3c7531400109e02ddeeff7b12a7^id=f121fd3993c20310dbd7ba7efaba1028"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</application>
+        <file_path/>
+        <instance_id>7db39d1e3b10265cbaf6048aa4e45a22</instance_id>
+        <instance_name>dev300446</instance_name>
+        <name>sys_atf_step_f121fd3993c20310dbd7ba7efaba1028</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Validate there are not any records in 'x_1627057_wrm_workspace_maintenance' matching query:
+</description><display_name>Record Query</display_name><inputs/><mugshots_cache_json/><notes/><order>3</order><step_config display_value="Record Query">2d82e3c7531400109e02ddeeff7b12a7</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:36</sys_created_on><sys_id>f121fd3993c20310dbd7ba7efaba1028</sys_id><sys_mod_count>4</sys_mod_count><sys_name>Record Query</sys_name><sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package><sys_policy/><sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope><sys_update_name>sys_atf_step_f121fd3993c20310dbd7ba7efaba1028</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:05:17</sys_updated_on><table>x_1627057_wrm_workspace_maintenance</table><test display_value="WRM - Needs Maintenance blocked when issue is empty">3921fd3993c20310dbd7ba7efaba1003</test><timeout/><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=f121fd3993c20310dbd7ba7efaba1028"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:36</sys_created_on><sys_id>3521fd3993c20310dbd7ba7efaba102a</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:36</sys_updated_on><value>records_match_query</value><variable display_value="Assert type">b86c0427531000109e02ddeeff7b1227</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order/><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:37</sys_created_on><sys_id>3921fd3993c20310dbd7ba7efaba1030</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:37</sys_updated_on><value>reservation={{step['fd21fd3993c20310dbd7ba7efaba100e'].record_id}}^EQ</value><variable display_value="Conditions">915990ab531000109e02ddeeff7b12f8</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order/><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:37</sys_created_on><sys_id>7121fd3993c20310dbd7ba7efaba1030</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:37</sys_updated_on><value>1</value><variable display_value="Enforce security">02fb0027531000109e02ddeeff7b120b</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:36</sys_created_on><sys_id>7921fd3993c20310dbd7ba7efaba102a</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:36</sys_updated_on><value>0</value><variable display_value="Enforce security">02fb0027531000109e02ddeeff7b120b</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order/><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:37</sys_created_on><sys_id>b921fd3993c20310dbd7ba7efaba102f</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:37</sys_updated_on><value>no_records_match_query</value><variable display_value="Assert type">b86c0427531000109e02ddeeff7b1227</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order>300</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:36</sys_created_on><sys_id>bd21fd3993c20310dbd7ba7efaba102a</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:36</sys_updated_on><value/><variable display_value="Table">78b8d86b531000109e02ddeeff7b12f3</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order>400</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:36</sys_created_on><sys_id>f121fd3993c20310dbd7ba7efaba102b</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:36</sys_updated_on><value/><variable display_value="Conditions">915990ab531000109e02ddeeff7b12f8</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f121fd3993c20310dbd7ba7efaba1028</document_key><order/><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-07-13 18:01:37</sys_created_on><sys_id>f121fd3993c20310dbd7ba7efaba102f</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-07-13 18:01:37</sys_updated_on><value>x_1627057_wrm_workspace_maintenance</value><variable display_value="Table">78b8d86b531000109e02ddeeff7b12f3</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_2d82e3c7531400109e02ddeeff7b12a7^id=f121fd3993c20310dbd7ba7efaba1028"/></record_update>]]></payload>
+        <payload_hash>-570613927</payload_hash>
+        <record_name>Record Query</record_name>
+        <reverted_from/>
+        <source>cc1d232693094750dbd7ba7efaba105a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:05:17</sys_created_on>
+        <sys_id>33f1bdf993c20310dbd7ba7efaba103b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19f5ca7a31d0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:05:17</sys_updated_on>
+        <type>Test Step</type>
+        <update_guid>fff1bdf92cc20310481e5a95ce406e39</update_guid>
+        <update_guid_history>fff1bdf92cc20310481e5a95ce406e39:-570613927,aff1bdf987c2031069bf55691f785b05:1618690586,f521fd39a5c2031098cc0f5cf144cd2d:1249725748</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-13 18:05:18</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_step">sys_atf_step</sys_db_object>
+        <sys_id>a185c055077345ca9224f543119f34c4</sys_id>
+        <sys_metadata>f121fd3993c20310dbd7ba7efaba1028</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Record Query</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_scope_delete display_value="">16beb4fed0654a75a9a59b693bc6d701</sys_scope_delete>
+        <sys_update_name>sys_atf_step_f121fd3993c20310dbd7ba7efaba1028</sys_update_name>
+        <sys_update_version display_value="sys_atf_step_f121fd3993c20310dbd7ba7efaba1028">33f1bdf993c20310dbd7ba7efaba103b</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-13 18:05:18</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
