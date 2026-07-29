@@ -34,6 +34,7 @@
         <next_element/>
         <primary>false</primary>
         <read_only>false</read_only>
+        <read_only_option/>
         <read_roles/>
         <reference display_value="" name="x_1627057_wrm_workspace_options">x_1627057_wrm_workspace_options</reference>
         <reference_cascade_rule/>

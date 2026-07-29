@@ -12,7 +12,7 @@
         <delivery_plan/>
         <delivery_plan_script/>
         <delivery_time>1970-01-01 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Pick your workspace, choose your times, and submit - your request goes to the Workspace Agents for a quick approval (target: under 4 hours). You will get a confirmation email with all the details, and your booking appears under My spots on the Spot portal, where you can check in, extend, and check out.]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow display_value="Workspace Reservation">8cac000693c64310dbd7ba7efaba10ab</flow_designer_flow>
@@ -58,7 +58,8 @@
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template display_value="">500781879320221014d63b953489187e</sc_template>
-        <short_description>Request Workspace Reservation</short_description>
+        <secondary_owners/>
+        <short_description>Book a desk, focus room or meeting space for your next office visit.</short_description>
         <show_variable_help_on_load>false</show_variable_help_on_load>
         <start_closed>false</start_closed>
         <state>published</state>
@@ -66,21 +67,21 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-05-28 18:55:02</sys_created_on>
         <sys_id>e7f3498793410b50dbd7ba7efaba10f0</sys_id>
-        <sys_mod_count>26</sys_mod_count>
+        <sys_mod_count>29</sys_mod_count>
         <sys_name>Workspace Reservation Request</sys_name>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
         <sys_update_name>sc_cat_item_e7f3498793410b50dbd7ba7efaba10f0</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-15 21:32:06</sys_updated_on>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-07-22 20:11:03</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>21</version>
+        <version>24</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
@@ -105,6 +106,45 @@
         <table>sc_cat_item</table>
         <type>calculated</type>
     </fx_price>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/png</content_type>
+        <file_name>icon</file_name>
+        <hash>ce91d552dea746deac85e7c673bc183925a1c63a093fbedc7a57055f1d9204b9</hash>
+        <image_height>128</image_height>
+        <image_width>128</image_width>
+        <size_bytes>1043</size_bytes>
+        <size_compressed>1050</size_compressed>
+        <state>available</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-21 04:24:04</sys_created_on>
+        <sys_id>4cc2c49c9356cb10dbd7ba7efaba10fc</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-21 04:24:04</sys_updated_on>
+        <table_name>ZZ_YYsc_cat_item</table_name>
+        <table_sys_id>e7f3498793410b50dbd7ba7efaba10f0</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="icon" sys_id="4cc2c49c9356cb10dbd7ba7efaba10fc">4cc2c49c9356cb10dbd7ba7efaba10fc</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-21 04:24:04</sys_created_on>
+        <sys_id>44c2c49c9356cb10dbd7ba7efaba10fd</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>6wzwc+flkuJiYGDg9fRwCQLSDSDMwQYkD9slnmZgYL7l6eIYUjHn7WzrvDsGIq6ph5fOzoxd+k1htcEDs+gC8QpXN6t8xbWNVyIdDNYFs768sqPcoLU5RSdzhaDrvePVfi/PT7hg+37ipY5YdqCZfXOmyrz59Ovb1icVEysr67QmnV3VLLBjn8DqGo2DxwUVX7cL1tgIbqrhOHhc9GHNSxaO/Xre6/8rMXLEN6tazrlix7FvrmpiGbtCTe6zZ8beDIf6D86ZI5bPpGh2king70aPs9qeQDFPrzx3VoU/N2RO99s2WE4GyuQaTFWWPTAnkHHFv20SpyfzJZxbwBBSP5vnqRe7ATvjGUeG4nucB37dN2v/GVfSlGNXo2OX9v+z+/MTrdUf2pN3dxY8lNuzm+OqeaPXQ/cZ4cFMK+Kf9P7448Qt8PRRXtMZ4zdCDG1MLqtX+W742babW2LRE72aywUHimQVniZN38f6WvhYdqjQTluHtb/f33uyLz6OQYObaUYzwzOFBkuOBD5CzL431o2qN+/Zqvy9G3rMsLz/+1yma0w5ws3xxW9uKUVwBRhXmAq++cbg9VD7zGkvhqsfss+dd2P4+iH77GU3BgMxBa+v12esfxp7QGD38d+Lj+8vmisXJBS0jvmJXfP0oo3lnA+fqzydtn6KylHWAOuOnd489t9vHrzF3/BkekOQUI6U7VftvSwu1p232Wfnv7BlmKHD+HtV14W6352v9v/8VPql/L5d/SulgFL+BXqO9kL/Qj601y/Wc/rqu2AVy1+HH5oH3YUfxjxNWp2z5dfEnXOE6s79z49iYBX81bmxuHW5huNX1YSOOUIxujKv1Yozfp8PjuJbYsUwhZ1Ra0vO0qUMwEhp8ApddYlV4IAMCzSOoEy3iN+Fa089TgCxtUJWen19D5JbULBVK/S/HIuGxKyoH9UCCwIquh6e3icYMuntXedPhmu3CzyvmWwutucU48XNh+Vj4u7vK+udWOVQord8HndEtt3KPTb2f8/e3cess/LE/fv1vf/8lh7qT9zIHmDZudoinpsxQUaacVFJY+zDylscAo5Nsa0/IzkX6Bxcd2mPznume3rfwhKWx0WfKD/PGFUrZnB0WxPH1qb/3yUbctkDVh+adeMt44N6gQNzPk8pZbqVoBFu1WC5mOkC660kHX8rUPoEMhO03IFMd9YF3EeeRdR5yjJwJk2aFP1JqIEFmKi7gal4MwtQKsHPb7M1g1CGsfl81/N/7t6TDnh25VDMFvYF0hkbVNqPznZQWXH60uv5X7Pjp7UUPdHaE7rvu3vL1xN3C8NrPzILftp4LSj6y1n5Fo/2vaIMDCWvP7E/+R15j7c3SR+YMRk8Xf1c1jklNAEA5Z3q1BMEAAA=</data>
+        <length>1388</length>
+        <position>1</position>
+        <sys_attachment display_value="icon" sys_id="4cc2c49c9356cb10dbd7ba7efaba10fc">4cc2c49c9356cb10dbd7ba7efaba10fc</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-21 04:24:04</sys_created_on>
+        <sys_id>88c2c49c9356cb10dbd7ba7efaba10fd</sys_id>
+    </sys_attachment_doc>
     <sys_attachment action="INSERT_OR_UPDATE">
         <average_image_color>#bdbfb4</average_image_color>
         <chunk_size_bytes>700000</chunk_size_bytes>

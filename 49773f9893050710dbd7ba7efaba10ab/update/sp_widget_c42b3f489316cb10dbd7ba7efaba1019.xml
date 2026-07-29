@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($timeout) {
+    var c = this;
+    c.tab = 'spaces';
+    try { document.body.classList.remove('spot-mine'); } catch(e) {}
+    c.setTab = function(t) {
+        c.tab = t;
+        if (t == 'mine') document.body.classList.add('spot-mine');
+        else document.body.classList.remove('spot-mine');
+    };
+    c.tSel = 'all';
+    c.bSel = 'all';
+    c.days = [];
+    c.dSel = 'Today';
+    var names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    for (var i = 0; i < 4; i++) {
+        var d = new Date(); d.setDate(d.getDate() + i);
+        c.days.push({l: i == 0 ? 'Today' : names[d.getDay()] + ' ' + d.getDate(), off: i});
+    }
+    c.show = function(it) {
+        return (c.tSel === 'all' || it.type === c.tSel) &&
+               (c.bSel === 'all' || it.bshort === c.bSel);
+    };
+    c.count = function() {
+        var n = 0;
+        for (var i = 0; i < c.data.items.length; i++) if (c.show(c.data.items[i])) n++;
+        return n;
+    };
+    c.pickB = function(b) { c.bSel = (c.bSel == b ? 'all' : b); };
+
+    c.drawer = null;
+    c.busy = false;
+    c.hours = 2;
+    c.startH = 9;
+    c.dayOff = 0;
+    c.purpose = '';
+    c.comments = '';
+    c.err = '';
+    c.starts = [8, 9, 10, 11, 12, 13, 14, 15, 16];
+    c.durs = [2, 4, 6, 8];
+
+    c.openDrawer = function(it) {
+        c.drawer = it;
+        c.hours = Math.min(2, it.maxH);
+        c.startH = 9;
+        c.dayOff = 0;
+        for (var i = 0; i < c.days.length; i++) if (c.days[i].l == c.dSel) c.dayOff = c.days[i].off;
+        c.purpose = '';
+        c.comments = '';
+        c.err = '';
+    };
+    c.closeDrawer = function() { c.drawer = null; c.err = ''; };
+    c.pickDur = function(h) {
+        if (!c.drawer) return;
+        if (h > c.drawer.maxH) { c.err = c.drawer.typeLabel + 's can be booked for up to ' + c.drawer.maxH + ' hours.'; return; }
+        c.err = '';
+        c.hours = h;
+    };
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function stamp(off, hour) {
+        var d = new Date(); d.setDate(d.getDate() + off);
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(hour) + ':00:00';
+    }
+    c.confirm = function() {
+        if (c.busy || !c.drawer) return;
+        c.busy = true;
+        c.server.get({
+            action: 'order',
+            ws: c.drawer.sys_id,
+            hours: c.hours,
+            start: stamp(c.dayOff, c.startH),
+            end: stamp(c.dayOff, c.startH + c.hours),
+            purpose: c.purpose,
+            comments: c.comments
+        }).then(function(r) {
+            c.busy = false;
+            c.data.orderMsg = r.data.orderMsg;
+            if ((r.data.orderMsg || '').indexOf('OK:') === 0) c.drawer = null;
+        });
+    };
+    c.msgText = function() { return (c.data.orderMsg || '').substring(3); };
+    c.msgOk = function() { return (c.data.orderMsg || '').indexOf('OK:') === 0; };
+
+    c.tilt = function(ev, it) {
+        if (c.drawer === it) return;
+        var el = ev.currentTarget;
+        var r = el.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 6) + 'deg)';
+        el.style.setProperty('--gx', ((x + 0.5) * 100) + '%');
+        el.style.setProperty('--gy', ((y + 0.5) * 100) + '%');
+    };
+    c.untilt = function(ev, it) {
+        if (c.drawer === it) return;
+        ev.currentTarget.style.transform = '';
+    };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.spot-vars, .sb-wrap, .ms-wrap, .spot-shell { --pbg:#111214; --psf:#1A1C1F; --pln:#2A2D32; --ptx:#F2F3F0; --pt2:#8A8F98; --pacc:#D8FF3E; --paccD:#7A9414; --paccT:#111214; --ptint:#26321A; --pglare:rgba(216,255,62,.14); --pph1:#20232A; --pph2:#181A1E; --pph3:#3A3F49; }
+.sb-wrap { padding: 6px 22px 14px; background:var(--pbg); }
+.sb-cols { display:grid; grid-template-columns:180px minmax(0,1fr); gap:20px; }
+@media (max-width: 767px) { .sb-cols { grid-template-columns:1fr; } }
+.sb-side { border-right:1px solid var(--pln); padding-right:16px; }
+@media (max-width: 767px) { .sb-side { border-right:none; padding-right:0; } }
+.sb-cap2 { font-size:10.5px; letter-spacing:0.1em; color:var(--pt2); margin:14px 0 7px; }
+.sb-days { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.sb-day { font-size:12px; padding:7px 4px; border-radius:10px; border:1px solid var(--pln); background:var(--psf); color:var(--pt2); cursor:pointer; }
+.sb-day.on { background:var(--pacc); color:var(--paccT); border-color:var(--pacc); font-weight:600; }
+.sb-radio { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ptx); padding:5px 0; cursor:pointer; font-weight:400; }
+.sb-radio input { accent-color:var(--pacc); width:14px; height:14px; }
+.sb-heat { margin-bottom:9px; cursor:pointer; border-radius:8px; padding:4px 6px; }
+.sb-heat.sel, .sb-heat:hover { background:var(--ptint); }
+.sb-hrow { display:flex; justify-content:space-between; font-size:11.5px; color:var(--pt2); }
+.sb-track { height:5px; border-radius:3px; background:var(--pln); margin-top:3px; }
+.sb-fill { height:5px; border-radius:3px; }
+.sb-quiet { margin-top:14px; padding:11px; border-radius:12px; background:var(--ptint); }
+.sb-qt { font-size:11.5px; color:var(--pacc); font-weight:600; }
+.sb-qb { font-size:11.5px; color:var(--pacc); opacity:.75; margin-top:2px; }
+.sb-bar { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:14px 0 12px; flex-wrap:wrap; }
+.sb-title { font-size:16px; font-weight:600; color:var(--ptx); }
+.sb-cnt { background:var(--ptint); color:var(--pacc); border-radius:999px; padding:2px 10px; font-size:12px; margin-left:4px; }
+.sb-daylbl { color:var(--pt2); font-weight:400; font-size:13px; }
+.sb-sort { font-size:12px; color:var(--pt2); }
+.sb-toastx { margin:0 0 12px; padding:10px 14px; border-radius:12px; font-size:13px; }
+.sb-toastx.ok { background:var(--ptint); color:var(--pacc); }
+.sb-toastx.err { background:#33201C; color:#F0A093; }
+.sb-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(228px, 1fr)); gap:16px; align-items:stretch; perspective:1100px; }
+.sb-stage { min-height:288px; }
+.sb-card { position:relative; height:100%; min-height:288px; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.8,.25,1); }
+.sb-card.flip { transform:rotateY(180deg) !important; }
+.sb-face { position:absolute; inset:0; border-radius:16px; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--psf); box-shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.4); display:flex; flex-direction:column; }
+.sb-card:hover .sb-face { box-shadow:0 2px 4px rgba(28,27,24,.06), 0 18px 40px rgba(28,27,24,.14); }
+.sb-back { transform:rotateY(180deg); padding:14px; }
+.sb-ph { position:relative; height:112px; overflow:hidden; flex-shrink:0; }
+.sb-ph img, .sb-ph svg { width:100%; height:112px; object-fit:cover; display:block; }
+.sb-body { padding:12px 14px 13px; flex:1; display:flex; flex-direction:column; }
+.sb-name { font-weight:600; font-size:14.5px; color:var(--ptx); }
+.sb-meta { font-size:12px; color:var(--pt2); margin-top:3px; }
+.sb-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.sb-tag { font-size:11px; padding:3px 10px; border-radius:999px; background:var(--ptint); color:var(--pacc); }
+.sb-foot { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:10px; }
+.sb-free { font-size:12px; color:var(--pacc); font-weight:600; }
+.sb-dotg { width:7px; height:7px; border-radius:50%; background:var(--pacc); display:inline-block; margin-right:5px; }
+.sb-book { font-size:12.5px; font-weight:600; background:var(--pacc); color:var(--paccT); border:none; border-radius:999px; padding:7px 17px; cursor:pointer; box-shadow:0 3px 0 var(--paccD); transition:transform .08s, box-shadow .08s; }
+.sb-book:active { transform:translateY(3px); box-shadow:0 0 0 var(--paccD); }
+.sb-bhead { display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:13.5px; color:var(--ptx); }
+.sb-x { border:none; background:transparent; color:var(--pt2); cursor:pointer; padding:2px; }
+.sb-cap3 { font-size:9.5px; letter-spacing:.08em; color:var(--pt2); margin:9px 0 4px; display:flex; justify-content:space-between; }
+.sb-capmax { letter-spacing:0; }
+.sb-brow { display:flex; gap:5px; flex-wrap:wrap; }
+.sb-slot { flex:1; min-width:44px; font-size:10.5px; padding:6px 2px; border-radius:8px; background:var(--pbg); border:1px solid var(--pln); color:var(--pt2); cursor:pointer; text-align:center; }
+.sb-slot.on { background:var(--pacc); border-color:var(--pacc); color:var(--paccT); font-weight:600; }
+.sb-slot.dis { opacity:.35; text-decoration:line-through; }
+.sb-bsel { height:29px; border-radius:8px; border:1px solid var(--pln); background:var(--pbg); color:var(--ptx); font-size:11px; padding:0 6px; }
+.sb-berr { font-size:11.5px; color:#F0A093; margin-top:7px; }
+.sb-bpurpose { margin-top:9px; height:31px; border-radius:9px; border:1px solid var(--pln); background:var(--pbg); color:var(--ptx); font-size:11.5px; padding:0 10px; width:100%; }
+.sb-bgo { margin-top:9px; width:100%; padding:9px 0; border:none; border-radius:11px; font-size:12.5px; font-weight:600; background:var(--pacc); color:var(--paccT); cursor:pointer; box-shadow:0 3px 0 var(--paccD); }
+.sb-bgo[disabled] { opacity:.5; cursor:not-allowed; }
+.sb-bnote { font-size:9.5px; color:var(--pt2); text-align:center; margin-top:7px; }
+.sb-bnote a { color:var(--pacc) !important; }
+.sb-empty { font-size:14px; color:var(--pt2); text-align:center; padding:22px 0; }
+.sb-reqmark { letter-spacing:0; color:var(--pacc); font-weight:600; }
+.sb-stage { min-height:300px; transition:grid-column .35s; }
+.sb-stage.wide { grid-column: span 2; }
+@media (max-width: 900px) { .sb-stage.wide { grid-column: span 1; } }
+.sb-card { min-height:300px; }
+.sb-glare { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s;
+  background:radial-gradient(220px 180px at var(--gx,50%) var(--gy,50%), var(--pglare), transparent 68%); }
+.sb-card:hover .sb-glare { opacity:1; }
+.sb-back { padding:15px 16px; }
+.sb-bsub { font-size:11.5px; color:var(--pt2); margin-top:2px; }
+.sb-btwo { display:grid; grid-template-columns:1fr; gap:0 18px; margin-top:4px; }
+.sb-stage.wide .sb-btwo { grid-template-columns:1fr 1fr; }
+@media (max-width: 900px) { .sb-stage.wide .sb-btwo { grid-template-columns:1fr; } }
+.sb-bright { display:flex; flex-direction:column; }
+.sb-bta { width:100%; border-radius:10px; border:1px solid var(--pln); background:var(--pbg); color:var(--ptx);
+  font-size:11.5px; padding:8px 10px; font-family:inherit; resize:none; }
+.sb-bta.sm { min-height:52px; }
+.sb-bta.lg { min-height:60px; flex:1; }
+.sb-stage.wide .sb-bta.lg { min-height:150px; }
+.sb-bta:focus { outline:none; border-color:var(--pacc); }
+.sb-bgo { margin-top:10px; }
+
+.sb-card:hover .sb-face { box-shadow:0 0 0 1px var(--pacc), 0 2px 6px rgba(0,0,0,.25), 0 20px 44px rgba(0,0,0,.35); }
+.sb-glare { background:radial-gradient(240px 200px at var(--gx,50%) var(--gy,50%), var(--pglare), transparent 70%); }
+.sb-card:hover .sb-name { color:var(--pacc); }
+.sb-tabs2 { display:flex; gap:8px; align-items:center; }
+.sb-tab2 { font-size:13.5px; padding:8px 15px; border-radius:999px; border:1px solid var(--pln); background:var(--psf); color:var(--pt2); cursor:pointer; }
+.sb-tab2.on { background:var(--pacc); color:var(--paccT); border-color:var(--pacc); font-weight:600; }
+.sb-tab2 .sb-cnt { background:rgba(0,0,0,.15); color:inherit; }
+.sb-bcomments { grid-column:1 / -1; margin-top:2px; }
+.sb-stage.wide .sb-bta.lg { min-height:96px; }
+
+.sb-card { -webkit-transform-style:preserve-3d; transform-style:preserve-3d; }
+.sb-face { -webkit-backface-visibility:hidden; backface-visibility:hidden; transform:translateZ(0.01px); }
+.sb-back { -webkit-transform:rotateY(180deg) translateZ(0.02px); transform:rotateY(180deg) translateZ(0.02px); }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>spot-browser</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Spot Workspace Browser</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.items = [];
+    data.types = [];
+    data.heat = [];
+    var seenT = {};
+    var ci = gs.getProperty('x_1627057_wrm.reservation_item', 'e7f3498793410b50dbd7ba7efaba10f0');
+    data.orderMsg = '';
+    data.orderNum = '';
+
+    if (input && input.action == 'order') {
+        try {
+            var ws0 = new GlideRecord('x_1627057_wrm_workspace_options');
+            if (ws0.get(input.ws)) {
+                var maxH = 10;
+                try { maxH = WorkspaceBookingLimits.maxForType(ws0.getValue('workspace_type')); } catch (e0) {}
+                if (!input.comments || input.comments.toString().trim() == '') {
+                    data.orderMsg = 'ERR:Additional comments are required for a booking request.';
+                } else if (parseInt(input.hours, 10) > maxH) {
+                    data.orderMsg = 'ERR:This workspace type can be booked for up to ' + maxH + ' hours.';
+                } else {
+                    var cart = new sn_sc.CartJS();
+                    var req = {
+                        sysparm_id: ci,
+                        sysparm_quantity: '1',
+                        variables: {
+                            select_workspace: input.ws,
+                            location: ws0.getValue('location'),
+                            start_date_time: input.start,
+                            end_date_time: input.end,
+                            purpose_of_visit: input.purpose || 'Workspace booking via Spot',
+                            additional_comments: input.comments || '',
+                            reserved_for: gs.getUserID()
+                        }
+                    };
+                    var res = cart.orderNow(req);
+                    data.orderNum = res.request_number || '';
+                    data.orderMsg = 'OK:Booked ' + ws0.getValue('workspace_name') + ' - request ' + data.orderNum +
+                        ' sent to the Workspace Agents for approval. It appears under My spots once approved.';
+                }
+            }
+        } catch (e) {
+            data.orderMsg = 'ERR:Could not complete the booking: ' + e.message;
+        }
+    }
+
+    var totals = {}, busy = {};
+    var all = new GlideRecord('x_1627057_wrm_workspace_options');
+    all.addQuery('status', '!=', 'decommissioned');
+    all.query();
+    while (all.next()) {
+        var b0 = (all.location.getDisplayValue() || 'Unassigned').split(' - ')[0];
+        totals[b0] = (totals[b0] || 0) + 1;
+        if (all.getValue('status') != 'available') busy[b0] = (busy[b0] || 0) + 1;
+    }
+    var quiet = null, quietPct = 101;
+    for (var b in totals) {
+        var pct = Math.round(100 * (busy[b] || 0) / totals[b]);
+        data.heat.push({b: b, pct: pct});
+        if (pct < quietPct) { quietPct = pct; quiet = b; }
+    }
+    data.heat.sort(function(x, y) { return x.b < y.b ? -1 : 1; });
+    data.quiet = quiet;
+
+    var ws = new GlideRecord('x_1627057_wrm_workspace_options');
+    ws.addQuery('status', 'available');
+    ws.orderBy('workspace_name');
+    ws.query();
+    while (ws.next()) {
+        var type = ws.getValue('workspace_type');
+        var bldg = ws.location.getDisplayValue() || 'Unassigned';
+        var img = ws.getValue('image');
+        var mx = 10;
+        try { mx = WorkspaceBookingLimits.maxForType(type); } catch (e2) {}
+        data.items.push({
+            sys_id: ws.getUniqueValue(),
+            name: ws.getValue('workspace_name'),
+            type: type,
+            typeLabel: ws.workspace_type.getDisplayValue(),
+            bldg: bldg,
+            bshort: bldg.split(' - ')[0],
+            occ: ws.getValue('max_occupancy'),
+            img: img ? '/' + img : '',
+            maxH: mx,
+            url: '?id=spot_book&sys_id=' + ci + '&select_workspace=' + ws.getUniqueValue()
+        });
+        if (!seenT[type]) { seenT[type] = 1; data.types.push({v: type, l: ws.workspace_type.getDisplayValue()}); }
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-21 03:50:46</sys_created_on>
+        <sys_id>c42b3f489316cb10dbd7ba7efaba1019</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>Spot Workspace Browser</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sp_widget_c42b3f489316cb10dbd7ba7efaba1019</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-22 21:50:53</sys_updated_on>
+        <template><![CDATA[<div class="sb-wrap">
+  <div class="sb-cols">
+    <div class="sb-side">
+      <div class="sb-cap2">WHEN</div>
+      <div class="sb-days">
+        <button class="sb-day" ng-repeat="d in c.days" ng-class="{on: c.dSel==d.l}" ng-click="c.dSel=d.l">{{d.l}}</button>
+      </div>
+      <div class="sb-cap2">SPACE TYPE</div>
+      <label class="sb-radio"><input type="radio" ng-model="c.tSel" value="all"/> All types</label>
+      <label class="sb-radio" ng-repeat="t in c.data.types"><input type="radio" ng-model="c.tSel" ng-value="t.v"/> {{t.l}}</label>
+      <div class="sb-cap2">BUILDINGS TODAY</div>
+      <div class="sb-heat" ng-repeat="h in c.data.heat" ng-click="c.pickB(h.b)" ng-class="{sel: c.bSel==h.b}">
+        <div class="sb-hrow"><span>{{h.b}}</span><span>{{h.pct}}% busy</span></div>
+        <div class="sb-track"><div class="sb-fill" ng-style="{width: (h.pct||2)+'%', background: h.pct<50 ? '#2F8F5B' : (h.pct<75 ? '#D08A18' : '#C94F46')}"></div></div>
+      </div>
+      <div class="sb-quiet" ng-if="c.data.quiet">
+        <div class="sb-qt"><i class="fa fa-star-o" aria-hidden="true"></i> Quietest right now</div>
+        <div class="sb-qb">{{c.data.quiet}}</div>
+      </div>
+    </div>
+    <div class="sb-main">
+      <div class="sb-bar">
+        <div class="sb-tabs2"><button type="button" class="sb-tab2" ng-class="{on: c.tab!='mine'}" ng-click="c.setTab('spaces')">Available spaces <span class="sb-cnt">{{c.count()}}</span></button><button type="button" class="sb-tab2" ng-class="{on: c.tab=='mine'}" ng-click="c.setTab('mine')"><i class="fa fa-bookmark-o" aria-hidden="true"></i> My spots</button></div>
+        <div class="sb-sort">hover for depth &middot; Book flips the card</div>
+      </div>
+      <div class="sb-toastx" ng-if="c.data.orderMsg" ng-class="{ok: c.msgOk(), err: !c.msgOk()}"><i class="fa" ng-class="{'fa-check-circle': c.msgOk(), 'fa-exclamation-circle': !c.msgOk()}" aria-hidden="true"></i> {{c.msgText()}}</div>
+      <div class="sb-grid">
+        <div class="sb-stage" ng-class="{wide: c.drawer===it}" ng-repeat="it in c.data.items" ng-if="c.show(it)">
+          <div class="sb-card" ng-class="{flip: c.drawer===it}" ng-mousemove="c.tilt($event, it)" ng-mouseleave="c.untilt($event, it)">
+            <div class="sb-face">
+              <div class="sb-ph">
+                <img ng-if="it.img" ng-src="{{it.img}}" alt="{{it.name}}"/>
+                <svg ng-if="!it.img && it.type=='hot_desk'" viewBox="0 0 230 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="230" height="120" fill="var(--pph1)"/><rect x="0" y="94" width="230" height="26" fill="var(--pph2)"/><rect x="52" y="64" width="140" height="9" rx="4" fill="var(--pph3)"/><rect x="64" y="73" width="10" height="22" fill="var(--pph3)"/><rect x="168" y="73" width="10" height="22" fill="var(--pph3)"/><rect x="104" y="38" width="38" height="26" rx="3" fill="var(--pbg)"/><rect x="107" y="41" width="32" height="18" rx="2" fill="var(--pacc)"/><circle cx="40" cy="82" r="9" fill="var(--pacc)" opacity=".7"/></svg>
+                <svg ng-if="!it.img && it.type=='meeting_room'" viewBox="0 0 230 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="230" height="120" fill="var(--pph1)"/><rect x="0" y="96" width="230" height="24" fill="var(--pph2)"/><ellipse cx="115" cy="76" rx="70" ry="18" fill="var(--pph3)"/><circle cx="58" cy="46" r="10" fill="var(--pacc)"/><circle cx="96" cy="38" r="10" fill="var(--pt2)"/><circle cx="134" cy="38" r="10" fill="var(--pph3)"/><circle cx="172" cy="46" r="10" fill="var(--pacc)" opacity=".6"/></svg>
+                <svg ng-if="!it.img && it.type=='focus_room'" viewBox="0 0 230 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="230" height="120" fill="var(--pph1)"/><rect x="0" y="90" width="230" height="30" fill="var(--pph2)"/><rect x="62" y="14" width="106" height="80" rx="10" fill="var(--pph3)"/><rect x="72" y="26" width="86" height="52" rx="5" fill="var(--psf)"/><circle cx="115" cy="52" r="15" fill="var(--pacc)"/></svg>
+                <svg ng-if="!it.img && it.type=='collaboration_space'" viewBox="0 0 230 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="230" height="120" fill="var(--pph1)"/><rect x="0" y="92" width="230" height="28" fill="var(--pph2)"/><circle cx="72" cy="68" r="11" fill="var(--pacc)"/><circle cx="115" cy="56" r="11" fill="var(--pt2)"/><circle cx="158" cy="68" r="11" fill="var(--pacc)" opacity=".6"/><rect x="52" y="80" width="126" height="11" rx="5" fill="var(--pph3)"/></svg>
+                <div class="sb-glare"></div>
+              </div>
+              <div class="sb-body">
+                <div class="sb-name">{{it.name}}</div>
+                <div class="sb-meta">{{it.bldg}} &middot; seats {{it.occ}}</div>
+                <div class="sb-tags">
+                  <span class="sb-tag">{{it.typeLabel}}</span>
+                  <span class="sb-tag"><i class="fa fa-clock-o" aria-hidden="true"></i> up to {{it.maxH}}h</span>
+                </div>
+                <div class="sb-foot">
+                  <span class="sb-free"><span class="sb-dotg"></span>Free now</span>
+                  <button class="sb-book" ng-click="c.openDrawer(it)">Book</button>
+                </div>
+              </div>
+            </div>
+            <div class="sb-face sb-back">
+              <div class="sb-bhead"><span>{{it.name}}</span><button class="sb-x" ng-click="c.closeDrawer()" aria-label="Close"><i class="fa fa-times" aria-hidden="true"></i></button></div>
+              <div class="sb-bsub">{{it.bldg}} &middot; seats {{it.occ}} &middot; max {{it.maxH}}h</div>
+              <div class="sb-btwo">
+                <div class="sb-bleft">
+                  <div class="sb-cap3">DAY</div>
+                  <div class="sb-brow">
+                    <button class="sb-slot" ng-repeat="d in c.days" ng-class="{on: c.dayOff==d.off}" ng-click="c.dayOff=d.off">{{d.l}}</button>
+                  </div>
+                  <div class="sb-cap3">START</div>
+                  <select class="sb-bsel" ng-model="c.startH" ng-options="s as ((s < 10 ? '0'+s : s) + ':00') for s in c.starts"></select>
+                  <div class="sb-cap3">DURATION</div>
+                  <div class="sb-brow">
+                    <button class="sb-slot" ng-repeat="h in c.durs" ng-class="{on: c.hours==h, dis: h > it.maxH}" ng-click="c.pickDur(h)">{{h}}h</button>
+                  </div>
+                  <div class="sb-cap3">PURPOSE <span class="sb-reqmark">required</span></div>
+                  <textarea class="sb-bta sm" ng-model="c.purpose" placeholder="Purpose of visit"></textarea>
+                </div>
+                <div class="sb-bright sb-bcomments">
+                  <div class="sb-cap3">ADDITIONAL COMMENTS <span class="sb-reqmark">required</span></div>
+                  <textarea class="sb-bta lg" ng-model="c.comments" placeholder="Anything the agents should know - access needs, equipment, guests, setup..."></textarea>
+                  <div class="sb-berr" ng-if="c.err"><i class="fa fa-exclamation-circle" aria-hidden="true"></i> {{c.err}}</div>
+                  <button class="sb-bgo" ng-click="c.confirm()" ng-disabled="c.busy || !c.purpose || !c.comments">
+                    <span ng-if="!c.busy"><i class="fa fa-calendar-check-o" aria-hidden="true"></i> Confirm booking</span>
+                    <span ng-if="c.busy">Booking&hellip;</span>
+                  </button>
+                  <div class="sb-bnote">Workspace Agents approval &middot; SLA 4h &middot; <a ng-href="{{it.url}}">full form</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div ng-if="c.count()==0" class="sb-empty">No spaces match those filters.</div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -52,4 +52,5 @@
         <when_to_resume>on_condition</when_to_resume>
         <workflow/>
     </contract_sla>
+    <sys_translated_text action="delete_multiple" query="documentkey=4da3696693828710dbd7ba7efaba1080"/>
 </record_update>

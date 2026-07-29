@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <css>/* ==========================================================================
+   PAGE CSS - unscoped. Widget CSS in Service Portal is scoped to the widget,
+   so every body-level rule (theme toggle, tab toggle) must live here.
+   ========================================================================== */
+
+/* ---------- NIGHT MODE (porcelain) ---------- */
+body.spot-dusk .spot-vars, body.spot-dusk .sb-wrap, body.spot-dusk .ms-wrap, body.spot-dusk .spot-shell,
+html.spot-dusk .spot-vars, html.spot-dusk .sb-wrap, html.spot-dusk .ms-wrap, html.spot-dusk .spot-shell { --pbg:#F6F5F1 !important; --psf:#FFFFFF !important; --pln:#E5E2DA !important; --ptx:#1C1B18 !important; --pt2:#7A766C !important; --pacc:#1F5B43 !important; --paccD:#123528 !important; --paccT:#F2F7F4 !important; --ptint:#EAF0EC !important; --pglare:rgba(31,91,67,.10) !important; --pph1:#EFEBE0 !important; --pph2:#E0DACA !important; --pph3:#C9BFA6 !important; }
+body.spot-dusk, html.spot-dusk body { background:#F6F5F1 !important; }
+body:not(.spot-dusk) { background:#111214 !important; }
+body.spot-dusk .spot-nav { background:#141613 !important; }
+body.spot-dusk .spot-tgl button.on { background:#1F5B43 !important; color:#F2F7F4 !important; }
+body.spot-dusk .sb-face { box-shadow:0 1px 2px rgba(28,27,24,.05), 0 10px 26px rgba(28,27,24,.09) !important; }
+body.spot-dusk .sb-card:hover .sb-face { box-shadow:0 0 0 1px #1F5B43, 0 2px 6px rgba(28,27,24,.08), 0 20px 44px rgba(28,27,24,.16) !important; }
+body.spot-dusk .ms-d { box-shadow:0 2px 6px rgba(28,27,24,.08) !important; }
+body.spot-dusk .ms-pill.amber { background:#F5EAD4 !important; color:#8A6414 !important; }
+body.spot-dusk .sb-toastx.err { background:#F7E6E4 !important; color:#A3372D !important; }
+
+/* ---------- MY SPOTS TAB ---------- */
+body.spot-mine .sb-grid, body.spot-mine .sb-empty, body.spot-mine .sb-side { display:none !important; }
+body.spot-mine .sb-cols { grid-template-columns:1fr !important; }
+body.spot-mine .sb-wrap { padding-bottom:0 !important; }
+body:not(.spot-mine) .ms-wrap { display:none !important; }
+body.spot-mine .ms-wrap { display:block !important; padding-top:4px !important; }
+body.spot-mine .ms-title { display:none !important; }
+
+/* ---------- FLIP CARD: room for the booking side ---------- */
+.sb-stage { min-height:300px; }
+
+
+.sb-card { min-height:300px; }
+.sb-back { overflow-y:auto; }
+@media (max-width:900px){
+  .sb-stage.wide, .sb-stage.wide .sb-card { min-height:520px; height:auto; }
+}
+
+/* ---------- HERO: watermark must sit behind the CTA ---------- */
+.spot-hero { position:relative; }
+
+.spot-hero &gt; div, .spot-cta { position:relative; z-index:2; }
+
+/* ---------- 3D layered mark + entrance animation (page css = unscoped) ---------- */
+.spot-hero { position:relative; overflow:hidden; }
+.spot-heroL { position:relative; z-index:2; }
+.spot-cta { position:relative; z-index:2; }
+.spot-wm3d { position:absolute; right:6px; top:-16px; width:230px; height:230px; pointer-events:none;
+  z-index:0; perspective:700px; transform-style:preserve-3d; transition:transform .18s ease-out; }
+.spot-wm3d .wm-l { position:absolute; transition:transform .18s ease-out; }
+.spot-wm3d .wm-l1 { left:0; top:0; opacity:.30; }
+.spot-wm3d .wm-l2 { left:46px; top:46px; opacity:.34; }
+.spot-wm3d .wm-l3 { left:92px; top:92px; opacity:.60; filter:drop-shadow(0 0 14px var(--pglare)); }
+@media (max-width:900px){ .spot-wm3d { display:none; } }
+
+.spot-w { display:inline-block; opacity:0; transform:translateY(18px); }
+.spot-w.in { animation:spotrise .55s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes spotrise { to { opacity:1; transform:translateY(0); } }
+.spot-greet[data-anim] .spot-w { will-change:transform, opacity; }
+.spot-sub { opacity:0; transform:translateY(12px); }
+.spot-sub.in { animation:spotrise .5s cubic-bezier(.2,.8,.3,1) forwards; }
+.spot-cta { opacity:0; transform:translateY(12px); }
+.spot-cta.in { animation:spotrise .5s cubic-bezier(.2,.8,.3,1) forwards; }
+/* if JS is unavailable, never leave the hero invisible */
+.spot-greet:not([data-anim]) .spot-w, .no-js .spot-sub, .no-js .spot-cta { opacity:1; transform:none; }
+
+/* ---------- FLIP CARD: Confirm always visible ---------- */
+.sb-stage.wide, .sb-stage.wide .sb-card { min-height:474px !important; height:474px !important; }
+.sb-back { display:flex !important; flex-direction:column; overflow:hidden !important; padding:14px 16px 13px !important; }
+.sb-btwo { flex:1 1 auto; min-height:0; display:flex !important; flex-direction:column; }
+.sb-bleft { flex:0 0 auto; }
+.sb-bright { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+.sb-bta.sm { min-height:42px !important; height:42px; }
+.sb-stage.wide .sb-bta.lg { min-height:78px !important; flex:1 1 auto; }
+.sb-bgo { flex:0 0 auto; margin-top:9px !important; }
+.sb-bnote { flex:0 0 auto; }
+@media (max-width:900px){
+  .sb-stage.wide, .sb-stage.wide .sb-card { min-height:540px !important; height:540px !important; }
+}
+
+</css>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>spot_home</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>false</public>
+        <roles/>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-21 03:37:11</sys_created_on>
+        <sys_id>9108b3449316cb10dbd7ba7efaba1010</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>spot_home</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sp_page_9108b3449316cb10dbd7ba7efaba1010</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-22 22:07:24</sys_updated_on>
+        <title>Spot - find your place</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="delete_multiple" query="documentkey=9108b3449316cb10dbd7ba7efaba1010"/>
+</record_update>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function(){ var c=this; }]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.sbk-nav { display:flex; align-items:center; justify-content:space-between; padding:13px 18px;
+  background:#0B0C0D; border-radius:0 0 14px 14px; margin-bottom:8px; text-decoration:none !important;
+  transition:background .2s; }
+.sbk-nav:hover { background:#141618; text-decoration:none !important; }
+.sbk-l { display:flex; align-items:center; gap:8px; }
+.sbk-w { font-size:18px; font-weight:800; letter-spacing:-0.03em; color:#F2F3F0; }
+.sbk-o { color:#D8FF3E; }
+.sbk-t { font-size:11.5px; color:#8A8F98; }
+.sbk-back { font-size:12.5px; color:#8A8F98; }
+.sbk-nav:hover .sbk-back { color:#D8FF3E; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>spot-subnav</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Spot Sub Nav</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function(){})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-22 04:26:16</sys_created_on>
+        <sys_id>71dc85e493de4f10dbd7ba7efaba10c2</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Spot Sub Nav</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sp_widget_71dc85e493de4f10dbd7ba7efaba10c2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-22 21:31:06</sys_updated_on>
+        <template><![CDATA[<a class="sbk-nav" href="/spot?id=spot_home">
+  <span class="sbk-l">
+    <svg width="24" height="24" viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" rx="20" fill="#17191C" stroke="#2A2D32" stroke-width="3"/><rect x="18" y="18" width="30" height="30" rx="8" fill="none" stroke="#3A3E45" stroke-width="6"/><rect x="36" y="36" width="30" height="30" rx="8" fill="none" stroke="#D8FF3E" stroke-width="6"/><circle cx="51" cy="51" r="8" fill="#D8FF3E"/></svg>
+    <span class="sbk-w">Sp<span class="sbk-o">o</span>t</span>
+    <span class="sbk-t">&middot; book a spot &middot; full form</span>
+  </span>
+  <span class="sbk-back">&larr; Back to Spot</span>
+</a>]]></template>
+    </sp_widget>
+</record_update>

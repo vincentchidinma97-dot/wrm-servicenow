@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <css>body { background:#0E0F11 !important; color:#F2F3F0; }
+.sp-page-root, .container-fluid, .row { background:transparent !important; }
+/* every inner block transparent, then panels get the dark surface */
+.sc-cat-item div, .sc-cat-item section, .sc-cat-item form, .sc-cat-item .b-b,
+.sc-cat-item .block, .sc-cat-item .well, .sc-cat-item header { background-color:transparent !important; }
+.panel, .panel-default, .panel.b, .sc-cat-item .panel, .well {
+  background:#17191C !important; border:1px solid #26282C !important; border-radius:16px !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.45) !important; color:#F2F3F0 !important; }
+.panel-heading, .panel-footer { background:#17191C !important; border-color:#26282C !important; color:#F2F3F0 !important; }
+.panel-body { padding:22px 24px; background:transparent !important; }
+h1, h2, h3, h4, .panel-title, .sc-cat-item h2 { color:#F2F3F0 !important; font-weight:600; letter-spacing:-0.01em; }
+p, span, div, li, td, .h4, small { color:#D6D9DC; }
+label, .field-label, .sn-field-label, .control-label, .sc-cat-item-legend { font-weight:600; font-size:12px; color:#F2F3F0 !important; }
+.form-control, input.form-control, textarea.form-control, select.form-control, .form-control[readonly] {
+  background:#0E0F11 !important; border:1px solid #26282C !important; border-radius:10px !important;
+  box-shadow:none !important; color:#F2F3F0 !important; min-height:38px; }
+.form-control::placeholder { color:#6E747C !important; }
+.form-control:focus { border-color:#D8FF3E !important; box-shadow:0 0 0 3px rgba(216,255,62,.18) !important; }
+textarea.form-control { min-height:72px; }
+.input-group-addon { background:#26321A !important; border:1px solid #26282C !important; color:#D8FF3E !important; }
+.select2-container .select2-choice, .select2-container-multi .select2-choices {
+  background:#0E0F11 !important; border:1px solid #26282C !important; border-radius:10px !important;
+  min-height:38px; padding:4px 12px; box-shadow:none !important; color:#F2F3F0 !important; }
+.select2-container .select2-choice &gt; .select2-chosen, .select2-chosen { color:#F2F3F0 !important; }
+.select2-drop, .select2-drop-active, .select2-results { background:#17191C !important; border-color:#26282C !important; color:#F2F3F0 !important; }
+.select2-drop { border-radius:12px !important; box-shadow:0 16px 40px rgba(0,0,0,.6) !important; }
+.select2-search input { background:#0E0F11 !important; border:1px solid #26282C !important; border-radius:8px !important; color:#F2F3F0 !important; }
+.select2-results .select2-result-label { color:#D6D9DC !important; }
+.select2-results .select2-highlighted, .select2-results .select2-highlighted .select2-result-label {
+  background:#26321A !important; color:#D8FF3E !important; border-radius:8px; }
+.btn-primary, .btn.btn-primary { background:#D8FF3E !important; border:none !important; color:#111214 !important;
+  border-radius:12px !important; font-weight:700 !important; padding:11px 24px !important;
+  box-shadow:0 4px 0 #7A9414 !important; transition:transform .08s, box-shadow .08s; }
+.btn-primary:hover { background:#E4FF7A !important; }
+.btn-primary:active { transform:translateY(4px); box-shadow:0 0 0 #7A9414 !important; }
+.btn-default { background:#17191C !important; border:1px solid #26282C !important; color:#B7BCC4 !important; border-radius:12px !important; }
+.breadcrumb, .sp-breadcrumb { background:transparent !important; font-size:12px; }
+.breadcrumb a, .breadcrumb &gt; .active { color:#D8FF3E !important; }
+/* --- kill the red "Required information" block completely --- */
+[id^="required_field"], [id^="required_information"],
+.alert-info, .alert-danger, .sc-required-info, .required-info,
+.label-danger, .label.label-danger, .btn-danger { display:none !important; }
+/* keep the small asterisk, tint it volt */
+.fa-asterisk, .mandatory, .mandatory-lbl, .required-marker { color:#D8FF3E !important; }
+.sc-cat-item .item-short-desc, .catalog-item-short-desc, .sc-cat-item-legend span { color:#8A8F98 !important; }
+a { color:#D8FF3E; }
+img { border-radius:10px; }
+@media (min-width: 992px) { .sc-cat-item &gt; .container-fluid, .sc-cat-item .row { max-width:1000px; margin:0 auto; } }
+/* inline-styled white blocks (catalog header) -&gt; dark, with readable text */
+.sc-cat-item div[style], .sc-cat-item span[style], .sc-cat-item section[style],
+div[style*="background"], .panel div[style] { background-color:transparent !important; }
+.sc-cat-item .panel &gt; div:first-child, .sc-cat-item-header, .cat-item-header { background:#17191C !important; }
+.sc-cat-item h1, .sc-cat-item h2, .sc-cat-item h3, .panel-title, .cat-item-title { color:#F2F3F0 !important; }
+/* safety net: if a white surface survives, force its text dark so it stays readable */
+[style*="background-color: #fff"], [style*="background:#fff"], [style*="background: white"] { color:#1C1B18 !important; }
+[style*="background-color: #fff"] h1, [style*="background:#fff"] h2 { color:#1C1B18 !important; }
+
+</css>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>spot_book</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>false</public>
+        <roles/>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-22 04:26:16</sys_created_on>
+        <sys_id>82dc85e493de4f10dbd7ba7efaba10d9</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>spot_book</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sp_page_82dc85e493de4f10dbd7ba7efaba10d9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-22 22:07:24</sys_updated_on>
+        <title>Book a spot - full form</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="delete_multiple" query="documentkey=82dc85e493de4f10dbd7ba7efaba10d9"/>
+</record_update>

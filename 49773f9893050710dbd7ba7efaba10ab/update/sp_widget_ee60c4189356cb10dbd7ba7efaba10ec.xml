@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($interval) {
+    var c = this;
+    c.leftMs = {};
+    var drift = Date.now() - (c.data.items.length ? c.data.items[0].nowMs : Date.now());
+
+    function tick() {
+        for (var i = 0; i < c.data.items.length; i++) {
+            var it = c.data.items[i];
+            if (it.status != 'checked_in' || !it.endMs) continue;
+            c.leftMs[it.sys_id] = Math.max(0, it.endMs - (Date.now() - drift));
+        }
+    }
+    tick();
+    $interval(tick, 1000);
+
+    c.dg = function(it, idx) {
+        var ms = c.leftMs[it.sys_id] || 0;
+        var mTot = Math.floor(ms / 60000);
+        var mm = ('0' + Math.min(mTot, 99)).slice(-2);
+        var ss = ('0' + Math.floor((ms % 60000) / 1000)).slice(-2);
+        var str = mm + ss;
+        return str.charAt(idx);
+    };
+    c.lowTime = function(it) {
+        return it.status == 'checked_in' && it.endMs && (c.leftMs[it.sys_id] || 0) < 1800000;
+    };
+    c.act = function(it, action) {
+        c.server.get({action: action, sys_id: it.sys_id}).then(function(r) {
+            c.data.items = r.data.items;
+            c.data.msg = r.data.msg;
+        });
+    };
+    c.atCap = function(it) { return it.bookedH + 1 > it.cap; };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.spot-vars, .sb-wrap, .ms-wrap, .spot-shell { --pbg:#111214; --psf:#1A1C1F; --pln:#2A2D32; --ptx:#F2F3F0; --pt2:#8A8F98; --pacc:#D8FF3E; --paccD:#7A9414; --paccT:#111214; --ptint:#26321A; --pglare:rgba(216,255,62,.14); --pph1:#20232A; --pph2:#181A1E; --pph3:#3A3F49; }
+.ms-wrap { padding: 6px 22px 24px; background:var(--pbg); }
+.ms-title { font-size:16px; font-weight:600; color:var(--ptx); margin-bottom:6px; }
+.ms-toast { margin:8px 0; padding:10px 13px; border-radius:12px; background:var(--ptint); color:var(--pacc); font-size:13px; }
+.ms-empty { font-size:13.5px; color:var(--pt2); padding:14px 0; }
+.ms-row { display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--pln); flex-wrap:wrap; }
+.ms-main { min-width:0; flex:1; }
+.ms-ws { font-weight:600; font-size:13.5px; color:var(--ptx); }
+.ms-ws.dim { color:var(--pt2); }
+.ms-meta { font-size:12px; color:var(--pt2); margin-top:1px; }
+.ms-pill { font-size:11px; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+.ms-pill.amber { background:#3D321B; color:#E8C377; }
+.ms-pill.gray { background:var(--pln); color:var(--pt2); }
+.ms-clk { display:inline-flex; gap:3px; align-items:center; }
+.ms-d { width:24px; height:32px; border-radius:6px; background:var(--psf); border:1px solid var(--pln); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:var(--pacc); box-shadow:0 2px 6px rgba(0,0,0,.3); }
+.ms-clk.low .ms-d { color:#F0A093; border-color:#5A2C24; }
+.ms-sep { color:var(--pt2); font-weight:600; }
+.ms-left { font-size:10.5px; color:var(--pt2); margin-left:4px; }
+.ms-btn { font-size:12.5px; border-radius:999px; background:var(--pacc); color:var(--paccT); border:none; padding:7px 14px; cursor:pointer; box-shadow:0 3px 0 var(--paccD); }
+.ms-ext { font-size:12.5px; border-radius:999px; background:var(--psf); color:var(--pacc); border:1px solid var(--pacc); padding:6px 12px; cursor:pointer; }
+.ms-ext[disabled] { border-color:var(--pln); color:var(--pt2); cursor:not-allowed; }
+.ms-note { font-size:11.5px; color:var(--pt2); margin-top:10px; }
+.ms-sec { font-size:10px; letter-spacing:.12em; color:var(--pt2); margin:12px 0 4px; display:flex; justify-content:space-between; align-items:baseline; }
+.ms-sec2 { margin-top:18px; padding-top:12px; border-top:1px solid var(--pln); }
+.ms-hcount { letter-spacing:0; font-size:11px; color:var(--pacc); }
+.ms-hist { opacity:.75; }
+.ms-hist:hover { opacity:1; }
+.ms-pill.warn { background:#3A3119; color:#F5C842; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>spot-myspots</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Spot My Spots</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var TRK = 'x_1627057_wrm_reservation_tracker';
+    var me = gs.getUserID();
+    data.msg = '';
+
+    function cap(wsId) {
+        var h = 10;
+        try { h = WorkspaceBookingLimits.maxForWorkspace(wsId); } catch (e) {}
+        return h;
+    }
+
+    if (input && input.action && input.sys_id) {
+        var t = new GlideRecord(TRK);
+        if (t.get(input.sys_id) && t.getValue('reserved_for') == me) {
+            if (input.action == 'checkin' && t.getValue('reservation_status') == 'pending_check_in') {
+                t.setValue('reservation_status', 'checked_in');
+                t.update();
+                data.msg = 'Checked in - your timer is running.';
+            } else if (input.action == 'checkout' && t.getValue('reservation_status') == 'checked_in') {
+                t.setValue('reservation_status', 'checked_out');
+                t.update();
+                data.msg = 'Checked out - thanks, the space is free again.';
+            } else if (input.action == 'extend' && t.getValue('reservation_status') == 'checked_in') {
+                var s = t.work_start.getGlideObject().getNumericValue();
+                var e = t.work_end.getGlideObject().getNumericValue();
+                var bookedH = (e - s) / 3600000;
+                var mx = cap(t.getValue('workspace'));
+                if (bookedH + 1 > mx) {
+                    data.msg = 'This space can be booked for up to ' + mx + ' hours.';
+                } else {
+                    var nd = new GlideDateTime(t.getValue('work_end'));
+                    nd.addSeconds(3600);
+                    t.setValue('work_end', nd.getValue());
+                    t.update();
+                    data.msg = 'Extended by one hour.';
+                }
+            }
+        }
+    }
+
+    var nowMs = new GlideDateTime().getNumericValue();
+
+    function row(g) {
+        var s = g.work_start.getGlideObject().getNumericValue();
+        var e = g.work_end.getGlideObject().getNumericValue();
+        return {
+            sys_id: g.getUniqueValue(),
+            num: g.getValue('number'),
+            ws: g.workspace.getDisplayValue(),
+            loc: g.workspace.location.getDisplayValue(),
+            when: g.work_start.getDisplayValue() + ' - ' + g.work_end.getDisplayValue(),
+            status: g.getValue('reservation_status'),
+            statusLabel: g.reservation_status.getDisplayValue(),
+            endMs: e,
+            nowMs: nowMs,
+            bookedH: (e - s) / 3600000,
+            cap: cap(g.getValue('workspace'))
+        };
+    }
+
+    data.items = [];
+    var a = new GlideRecord(TRK);
+    a.addQuery('reserved_for', me);
+    a.addQuery('reservation_status', 'IN', 'pending_check_in,checked_in');
+    a.orderBy('work_start');
+    a.query();
+    while (a.next()) data.items.push(row(a));
+
+    data.history = [];
+    var hgr = new GlideRecord(TRK);
+    hgr.addQuery('reserved_for', me);
+    hgr.addQuery('reservation_status', 'IN', 'checked_out,no_show,cancelled');
+    hgr.orderByDesc('work_start');
+    hgr.setLimit(12);
+    hgr.query();
+    while (hgr.next()) data.history.push(row(hgr));
+
+    var agg = new GlideAggregate(TRK);
+    agg.addQuery('reserved_for', me);
+    agg.addQuery('reservation_status', 'checked_out');
+    agg.addAggregate('COUNT');
+    agg.query();
+    data.totalDone = agg.next() ? parseInt(agg.getAggregate('COUNT'), 10) : 0;
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-21 04:13:52</sys_created_on>
+        <sys_id>ee60c4189356cb10dbd7ba7efaba10ec</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Spot My Spots</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sp_widget_ee60c4189356cb10dbd7ba7efaba10ec</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-22 21:50:53</sys_updated_on>
+        <template><![CDATA[<div class="ms-wrap">
+  <div class="ms-title">My spots</div>
+  <div ng-if="c.data.msg" class="ms-toast"><i class="fa fa-check-circle" aria-hidden="true"></i> {{c.data.msg}}</div>
+
+  <div class="ms-sec">ACTIVE</div>
+  <div ng-if="c.data.items.length == 0" class="ms-empty">Nothing active - book a spot and it will appear here.</div>
+  <div class="ms-row" ng-repeat="it in c.data.items">
+    <div class="ms-main">
+      <div class="ms-ws">{{it.ws}}</div>
+      <div class="ms-meta">{{it.num}} &middot; {{it.loc}} &middot; {{it.when}}</div>
+    </div>
+    <span ng-if="it.status=='pending_check_in'" class="ms-pill amber">Pending check-in</span>
+    <button ng-if="it.status=='pending_check_in'" class="ms-btn" ng-click="c.act(it,'checkin')">Check in</button>
+    <span ng-if="it.status=='checked_in'" class="ms-clk" ng-class="{low: c.lowTime(it)}">
+      <span class="ms-d">{{c.dg(it,0)}}</span><span class="ms-d">{{c.dg(it,1)}}</span><span class="ms-sep">:</span><span class="ms-d">{{c.dg(it,2)}}</span><span class="ms-d">{{c.dg(it,3)}}</span>
+      <span class="ms-left">left</span>
+    </span>
+    <button ng-if="it.status=='checked_in'" class="ms-ext" ng-disabled="c.atCap(it)" title="{{c.atCap(it) ? 'At the maximum for this space type' : 'Add one hour'}}" ng-click="c.act(it,'extend')">+1h</button>
+    <button ng-if="it.status=='checked_in'" class="ms-btn" ng-click="c.act(it,'checkout')">Check out</button>
+  </div>
+
+  <div class="ms-sec ms-sec2">
+    HISTORY
+    <span class="ms-hcount" ng-if="c.data.totalDone">{{c.data.totalDone}} completed all time</span>
+  </div>
+  <div ng-if="c.data.history.length == 0" class="ms-empty">No past bookings yet.</div>
+  <div class="ms-row ms-hist" ng-repeat="it in c.data.history">
+    <div class="ms-main">
+      <div class="ms-ws dim">{{it.ws}}</div>
+      <div class="ms-meta">{{it.num}} &middot; {{it.when}}</div>
+    </div>
+    <span class="ms-pill" ng-class="{gray: it.status!='no_show', warn: it.status=='no_show'}">
+      <i class="fa" ng-class="{'fa-check': it.status=='checked_out', 'fa-times': it.status!='checked_out'}" aria-hidden="true"></i>
+      {{it.statusLabel}}
+    </span>
+  </div>
+
+  <div class="ms-note"><i class="fa fa-info-circle" aria-hidden="true"></i> Timers feed the lifecycle sweeper - without a check-out or extension, bookings close automatically 30 minutes after time is up.</div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

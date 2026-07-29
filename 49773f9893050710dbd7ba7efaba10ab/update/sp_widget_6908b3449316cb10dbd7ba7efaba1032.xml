@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($timeout, $interval) {
+    var c = this;
+
+    /* ---------- theme ---------- */
+    c.mode = 'day';
+    try { c.mode = localStorage.getItem('spot_mode') || 'day'; } catch (e) {}
+    apply();
+    function apply() {
+        var on = (c.mode == 'dusk');
+        [document.body, document.documentElement].forEach(function(el) {
+            if (!el) return;
+            if (on) el.classList.add('spot-dusk');
+            else el.classList.remove('spot-dusk');
+        });
+    }
+    c.setMode = function(m) {
+        c.mode = m;
+        try { localStorage.setItem('spot_mode', m); } catch (e) {}
+        apply();
+    };
+
+    /* ---------- count-up ---------- */
+    c.animCount = 0;
+    var target = parseInt(c.data.freeCount, 10) || 0;
+    if (target > 0) {
+        var step = Math.max(1, Math.round(target / 16));
+        var iv = $interval(function() {
+            c.animCount = Math.min(target, c.animCount + step);
+            if (c.animCount >= target) $interval.cancel(iv);
+        }, 45);
+    }
+
+    /* ---------- stagger-rise greeting ---------- */
+    $timeout(function() {
+        var el = document.querySelector('.spot-greet');
+        if (!el || el.getAttribute('data-anim')) return;
+        var parts = el.innerHTML.split(/<br\s*\/?>/i);
+        var html = [];
+        for (var p = 0; p < parts.length; p++) {
+            var words = parts[p].replace(/<[^>]*>/g, '').trim().split(/\s+/);
+            var line = [];
+            for (var w = 0; w < words.length; w++) {
+                if (words[w]) line.push('<span class="spot-w">' + words[w] + '</span>');
+            }
+            html.push(line.join(' '));
+        }
+        el.innerHTML = html.join('<br/>');
+        el.setAttribute('data-anim', '1');
+        var spans = el.querySelectorAll('.spot-w');
+        for (var i = 0; i < spans.length; i++) {
+            (function(s, n) {
+                $timeout(function() { s.classList.add('in'); }, n * 65);
+            })(spans[i], i);
+        }
+        var sub = document.querySelector('.spot-sub');
+        if (sub) $timeout(function() { sub.classList.add('in'); }, spans.length * 65 + 60);
+        var cta = document.querySelector('.spot-cta');
+        if (cta) $timeout(function() { cta.classList.add('in'); }, spans.length * 65 + 180);
+    }, 90);
+
+    /* ---------- layered parallax mark ---------- */
+    c.parallax = function(ev) {
+        var host = ev.currentTarget;
+        var r = host.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        var wrap = host.querySelector('.spot-wm3d');
+        if (!wrap) return;
+        wrap.style.transform = 'rotateY(' + (x * 16) + 'deg) rotateX(' + (-y * 12) + 'deg)';
+        var l1 = host.querySelector('.wm-l1'), l2 = host.querySelector('.wm-l2'), l3 = host.querySelector('.wm-l3');
+        if (l1) l1.style.transform = 'translate(' + (x * -22) + 'px,' + (y * -14) + 'px)';
+        if (l2) l2.style.transform = 'translate(' + (x * 6) + 'px,' + (y * 4) + 'px)';
+        if (l3) l3.style.transform = 'translate(' + (x * 26) + 'px,' + (y * 18) + 'px)';
+    };
+    c.parallaxOff = function(ev) {
+        var host = ev.currentTarget;
+        ['.spot-wm3d', '.wm-l1', '.wm-l2', '.wm-l3'].forEach(function(sel) {
+            var el = host.querySelector(sel);
+            if (el) el.style.transform = '';
+        });
+    };
+
+    /* ---------- magnetic nav logo ---------- */
+    c.magnet = function(ev) {
+        var el = ev.currentTarget;
+        var r = el.getBoundingClientRect();
+        var dx = ev.clientX - (r.left + r.width / 2);
+        var dy = ev.clientY - (r.top + r.height / 2);
+        el.style.transform = 'translate(' + (dx * 0.12) + 'px,' + (dy * 0.18) + 'px)';
+        var mk = el.querySelector('.spot-mark');
+        if (mk) mk.style.transform = 'translate(' + (dx * 0.09) + 'px,' + (dy * 0.14) + 'px) rotate(' + (dx * 0.05) + 'deg)';
+    };
+    c.magnetOff = function(ev) {
+        var el = ev.currentTarget;
+        el.style.transform = '';
+        var mk = el.querySelector('.spot-mark');
+        if (mk) mk.style.transform = '';
+    };
+
+    c.toSpaces = function() {
+        var el = document.querySelector('.sb-wrap');
+        if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.spot-vars, .sb-wrap, .ms-wrap, .spot-shell { --pbg:#111214; --psf:#1A1C1F; --pln:#2A2D32; --ptx:#F2F3F0; --pt2:#8A8F98; --pacc:#D8FF3E; --paccD:#7A9414; --paccT:#111214; --ptint:#26321A; --pglare:rgba(216,255,62,.14); --pph1:#20232A; --pph2:#181A1E; --pph3:#3A3F49; }
+.spot-nav { display:flex; align-items:center; justify-content:space-between; padding:13px 22px; background:#141613; flex-wrap:wrap; gap:8px; }
+.spot-brand { display:flex; align-items:center; gap:9px; }
+.spot-word { font-size:16px; font-weight:600; color:#F2F3EE; letter-spacing:-0.02em; }
+.spot-o { color:#7FC29E; }
+.spot-tag { font-size:12.5px; color:#9BA394; margin-left:4px; }
+.spot-navr { display:flex; align-items:center; gap:14px; }
+.spot-tgl { display:flex; border:1px solid #2E332C; border-radius:999px; overflow:hidden; }
+.spot-tgl button { border:none; background:transparent; color:#9BA394; font-size:11.5px; padding:5px 12px; cursor:pointer; }
+.spot-tgl button.on { background:#1F5B43; color:#F2F7F4; font-weight:600; }
+.spot-live { font-size:12.5px; color:#9BA394; display:flex; align-items:center; gap:6px; }
+.spot-dot { width:7px; height:7px; border-radius:50%; background:#7FC29E; display:inline-block; animation: spotpulse 1.8s infinite; }
+@keyframes spotpulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+.spot-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; padding:26px 22px 20px; background:var(--pbg); }
+.spot-greet { font-size:27px; font-weight:600; line-height:1.16; letter-spacing:-0.02em; color:var(--ptx); max-width:430px; }
+.spot-sub { font-size:13.5px; color:var(--pt2); margin-top:9px; }
+.spot-count { color:var(--pacc); font-weight:600; }
+.spot-cta { border:none; cursor:pointer; background:var(--pacc); color:var(--paccT) !important; border-radius:999px; padding:12px 22px; font-size:14px; font-weight:600; text-decoration:none !important; white-space:nowrap; display:inline-block; box-shadow:0 4px 0 var(--paccD), 0 10px 24px rgba(28,27,24,.12); transition:transform .08s, box-shadow .08s; }
+.spot-cta:active { transform:translateY(4px); box-shadow:0 0 0 var(--paccD); }
+.spot-rebook { display:flex; align-items:center; gap:12px; margin:0 22px 6px; padding:11px 14px; border-radius:12px; background:var(--ptint); color:var(--pacc); }
+.spot-rb-txt { flex:1; font-size:12.5px; min-width:0; }
+.spot-rb-btn { font-size:12.5px; border-radius:999px; background:var(--pacc); color:var(--paccT) !important; padding:7px 14px; text-decoration:none !important; white-space:nowrap; box-shadow:0 3px 0 var(--paccD); }
+body { background:#111214 !important; }
+
+.spot-brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none !important; transition:transform .16s ease-out; }
+.spot-brand:hover { text-decoration:none !important; }
+.spot-mark { display:inline-flex; transition:transform .16s ease-out; }
+.spot-word { font-size:19px; font-weight:800; letter-spacing:-0.03em; color:#F2F3EE; }
+.spot-o { color:var(--pacc); }
+.spot-brand:hover .spot-word { text-shadow:0 0 18px var(--pglare); }
+
+.spot-hero { position:relative; overflow:hidden; }
+
+@media (max-width:767px){ .spot-wm { display:none; } }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>spot-hero</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Spot Hero</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.greetName = gs.getUser().getFirstName();
+    var h = new GlideDateTime().getLocalTime().getHourOfDayLocalTime();
+    data.greeting = (h < 12) ? 'Good morning' : (h < 17) ? 'Good afternoon' : 'Good evening';
+    data.dayWord = (h < 17) ? 'today' : 'tomorrow';
+
+    var ci = gs.getProperty('x_1627057_wrm.reservation_item', 'e7f3498793410b50dbd7ba7efaba10f0');
+    var free = 0, locs = {};
+    var ws = new GlideRecord('x_1627057_wrm_workspace_options');
+    ws.addQuery('status', 'available');
+    ws.query();
+    while (ws.next()) {
+        free++;
+        if (!ws.location.nil()) locs[ws.getValue('location')] = 1;
+    }
+    data.freeCount = free;
+    data.bldgCount = Object.keys(locs).length;
+    data.catItemUrl = '?id=spot_book&sys_id=' + ci;
+
+    data.usual = null;
+    var agg = new GlideAggregate('x_1627057_wrm_reservation_tracker');
+    agg.addQuery('reserved_for', gs.getUserID());
+    agg.addNotNullQuery('workspace');
+    agg.groupBy('workspace');
+    agg.addAggregate('COUNT');
+    agg.orderByAggregate('COUNT');
+    agg.query();
+    var top = null, topCount = 0;
+    while (agg.next()) {
+        var n = parseInt(agg.getAggregate('COUNT'), 10) || 0;
+        if (n > topCount) { topCount = n; top = agg.getValue('workspace'); }
+    }
+    if (top && topCount >= 2) {
+        var w2 = new GlideRecord('x_1627057_wrm_workspace_options');
+        if (w2.get(top) && w2.getValue('status') == 'available') {
+            data.usual = {
+                name: w2.getValue('workspace_name'),
+                count: topCount,
+                url: '?id=spot_book&sys_id=' + ci + '&select_workspace=' + top
+            };
+        }
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-21 03:37:12</sys_created_on>
+        <sys_id>6908b3449316cb10dbd7ba7efaba1032</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>Spot Hero</sys_name>
+        <sys_package display_value="Workspace Reservation Management" source="x_1627057_wrm">49773f9893050710dbd7ba7efaba10ab</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
+        <sys_update_name>sp_widget_6908b3449316cb10dbd7ba7efaba1032</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-22 21:58:43</sys_updated_on>
+        <template><![CDATA[<div class="spot-shell spot-vars">
+  <div class="spot-nav">
+    <a class="spot-brand" href="/spot?id=spot_home" ng-mousemove="c.magnet($event)" ng-mouseleave="c.magnetOff($event)">
+      <span class="spot-mark">
+        <svg width="27" height="27" viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" rx="20" fill="#141613" stroke="#2E332C" stroke-width="3"/><rect x="18" y="18" width="30" height="30" rx="8" fill="none" stroke="#3C4238" stroke-width="6"/><rect x="36" y="36" width="30" height="30" rx="8" fill="none" stroke="var(--pacc)" stroke-width="6"/><circle cx="51" cy="51" r="8" fill="var(--pacc)"/></svg>
+      </span>
+      <span class="spot-word">Sp<span class="spot-o">o</span>t</span>
+      <span class="spot-tag">&middot; find your place</span>
+    </a>
+    <div class="spot-navr">
+      <div class="spot-tgl">
+        <button type="button" ng-class="{on: c.mode=='day'}" ng-click="c.setMode('day')"><i class="fa fa-sun-o" aria-hidden="true"></i> Day</button>
+        <button type="button" ng-class="{on: c.mode=='dusk'}" ng-click="c.setMode('dusk')"><i class="fa fa-moon-o" aria-hidden="true"></i> Night</button>
+      </div>
+      <span class="spot-live"><span class="spot-dot"></span>Live availability</span>
+    </div>
+  </div>
+
+  <div class="spot-hero" ng-mousemove="c.parallax($event)" ng-mouseleave="c.parallaxOff($event)">
+    <div class="spot-wm3d" aria-hidden="true">
+      <div class="wm-l wm-l1"><svg width="132" height="132" viewBox="0 0 132 132"><rect x="8" y="8" width="116" height="116" rx="30" fill="none" stroke="var(--pln)" stroke-width="11"/></svg></div>
+      <div class="wm-l wm-l2"><svg width="132" height="132" viewBox="0 0 132 132"><rect x="8" y="8" width="116" height="116" rx="30" fill="none" stroke="var(--pt2)" stroke-width="11"/></svg></div>
+      <div class="wm-l wm-l3"><svg width="96" height="96" viewBox="0 0 96 96"><rect x="8" y="8" width="80" height="80" rx="22" fill="none" stroke="var(--pacc)" stroke-width="11"/><circle cx="48" cy="48" r="17" fill="var(--pacc)"/></svg></div>
+    </div>
+    <div class="spot-heroL">
+      <div class="spot-greet">{{c.data.greeting}}, {{c.data.greetName}}.<br/>Where will you work {{c.data.dayWord}}?</div>
+      <div class="spot-sub"><span class="spot-count">{{c.animCount}}</span> spaces free right now &middot; {{c.data.bldgCount}} buildings &middot; updated live</div>
+    </div>
+    <a class="spot-cta" ng-href="{{c.data.catItemUrl}}"><i class="fa fa-calendar-plus-o" aria-hidden="true"></i>&nbsp; Book a spot</a>
+  </div>
+
+  <div class="spot-rebook" ng-if="c.data.usual">
+    <i class="fa fa-history" aria-hidden="true"></i>
+    <span class="spot-rb-txt"><b>Your usual spot is free</b> &mdash; {{c.data.usual.name}}. Booked {{c.data.usual.count}} times.</span>
+    <a class="spot-rb-btn" ng-href="{{c.data.usual.url}}">Book again</a>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -28,6 +28,7 @@
         <help_tag>More information</help_tag>
         <help_text/>
         <hidden>false</hidden>
+        <hide_on_grid>false</hide_on_grid>
         <include_none>false</include_none>
         <instructions/>
         <layout>normal</layout>
@@ -41,11 +42,12 @@
         <lookup_value/>
         <macro/>
         <macroponent/>
-        <mandatory>false</mandatory>
+        <mandatory>true</mandatory>
         <map_to_field>false</map_to_field>
         <mask_use_confirmation>false</mask_use_confirmation>
         <mask_use_encryption>false</mask_use_encryption>
         <name>additional_comments</name>
+        <no_auto_populate_also_request_for>false</no_auto_populate_also_request_for>
         <not_available_conversation>false</not_available_conversation>
         <order>600</order>
         <post_insert_script/>
@@ -82,14 +84,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-05-28 20:09:13</sys_created_on>
         <sys_id>2b15990b93c10b50dbd7ba7efaba1028</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Additional comments</sys_name>
         <sys_package/>
         <sys_policy/>
         <sys_scope display_value="Workspace Reservation Management">49773f9893050710dbd7ba7efaba10ab</sys_scope>
         <sys_update_name>item_option_new_2b15990b93c10b50dbd7ba7efaba1028</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-13 18:23:37</sys_updated_on>
+        <sys_updated_on>2026-07-22 20:11:02</sys_updated_on>
         <table/>
         <tooltip/>
         <topic_block/>
